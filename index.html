@@ -1,82 +1,365 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conexión Profesional: una red de confianza que conecta talentos, experiencias y oportunidades profesionales.">
+  <meta name="theme-color" content="#ffffff">
   <title>Conexión Profesional</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
-    :root{--bg:#f3efe6;--bg-deep:#e7e0d2;--ink:#1c1915;--muted:#6d655c;--line:rgba(28,25,21,.12);--card:#fffdf8;--accent:#b8431f;--accent-deep:#8d3014;--shadow:0 18px 40px rgba(48,32,16,.08);--serif:"Fraunces",Georgia,serif;--sans:"Outfit","Segoe UI",sans-serif}
-    *{box-sizing:border-box}html,body{margin:0;padding:0}body{min-height:100vh;background:radial-gradientbackground:
-  radial-gradient(ellipse at 0% 0%, rgba(244,119,33,.28), transparent 48%),
-  radial-gradient(ellipse at 100% 0%, rgba(113,53,165,.25), transparent 48%),
-  #ffffff;var(--bg);background:radial-gradient(1200px 500px at 100% -10%,#f7d7c4 0%,transparent 55%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
-    button,input{font:inherit;color:inherit}button,a{cursor:pointer}a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
-    header.site{padding:48px 0 8px}.eyebrow{margin:0 0 8px;letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--accent)}
-    h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(42px,7vw,76px);letter-spacing:-.04em;line-height:.98}
-    .lede{max-width:62ch;margin:16px 0 0;color:var(--muted);font-size:18px}
-    .intro{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:28px 0 34px}
-    .intro p{margin:0;color:var(--muted);max-width:65ch}
-    .primary{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--accent);color:white;padding:13px 22px;font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
-    .primary:hover{background:var(--accent-deep)}
-    .section-title{font-family:var(--serif);font-weight:500;font-size:32px;margin:0 0 6px}.section-copy{color:var(--muted);margin:0 0 18px}
-    .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 18px}
-    .search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 16px;box-shadow:var(--shadow)}
-    .search input{width:100%;border:0;outline:none;background:transparent}.search input::placeholder{color:#9a9186}
-    .count{font-size:14px;color:var(--muted);padding-right:6px}.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}
-    .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;white-space:nowrap;color:var(--muted)}
-    .chip[aria-pressed=true]{background:var(--ink);color:#f7f2ea;border-color:var(--ink)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:56px}
-    .empty{grid-column:1/-1;padding:48px 20px 56px;text-align:center;color:var(--muted);background:rgba(255,253,248,.55);border:1px dashed var(--line);border-radius:22px}
-    .empty strong{display:block;color:var(--ink);font-family:var(--serif);font-size:30px;font-weight:500;margin-bottom:8px}
-    .notice{margin:12px 0 64px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--muted)}
-    .notice strong{color:var(--ink)}footer{padding:0 0 30px;color:var(--muted);font-size:13px}
-    @media(max-width:650px){header.site{padding-top:32px}.intro{align-items:stretch}.primary{width:100%}}
+    :root {
+      --bg: #ffffff;
+      --bg-deep: #f5effa;
+      --ink: #292333;
+      --muted: #716b78;
+      --line: rgba(41,35,51,.12);
+      --card: #ffffff;
+      --accent: #f47721;
+      --accent-deep: #d95e0b;
+      --purple: #7135a5;
+      --shadow: 0 18px 40px rgba(41,32,51,.08);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Outfit", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          ellipse at 0% 0%,
+          rgba(244,119,33,.28),
+          transparent 48%
+        ),
+        radial-gradient(
+          ellipse at 100% 0%,
+          rgba(113,53,165,.25),
+          transparent 48%
+        ),
+        #ffffff;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button, a {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header.site {
+      padding: 48px 0 8px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(42px, 7vw, 76px);
+      letter-spacing: -.04em;
+      line-height: .98;
+    }
+
+    .lede {
+      max-width: 62ch;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 28px 0 34px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      padding: 13px 22px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .primary:hover {
+      background: var(--accent-deep);
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 32px;
+      margin: 0 0 6px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 24px 0 18px;
+    }
+
+    .search {
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+    }
+
+    .search input::placeholder {
+      color: #9a929f;
+    }
+
+    .count {
+      font-size: 14px;
+      color: var(--muted);
+      padding-right: 6px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 14px;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .chip[aria-pressed=true] {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+      padding-bottom: 56px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 48px 20px 56px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,255,255,.78);
+      border: 1px dashed var(--line);
+      border-radius: 22px;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      margin: 12px 0 64px;
+      padding: 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--purple);
+      border-radius: 18px;
+      color: var(--muted);
+    }
+
+    .notice strong {
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 0 0 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width:650px) {
+      header.site {
+        padding-top: 32px;
+      }
+
+      .intro {
+        align-items: stretch;
+      }
+
+      .primary {
+        width: 100%;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="wrap">
+
     <header class="site">
       <p class="eyebrow">Red de talentos y experiencias</p>
+
       <h1>Conexión Profesional</h1>
-      <p class="lede">Una red de confianza. Mucho talento para compartir. Un espacio para conectar personas, poner en valor experiencias y abrir nuevas oportunidades profesionales.</p>
+
+      <p class="lede">
+        Una red de confianza. Mucho talento para compartir.
+        Un espacio para conectar personas, poner en valor experiencias
+        y abrir nuevas oportunidades profesionales.
+      </p>
     </header>
 
     <section class="intro" aria-label="Sumar perfil">
-      <p>Nos conocemos, compartimos experiencias y sabemos cómo trabajamos. Hoy queremos transformar esos vínculos en nuevas oportunidades, recomendaciones genuinas y conexiones profesionales.</p>
-      <a class="primary" href="#sumar-perfil">Sumá tu perfil</a>
+      <p>
+        Nos conocemos, compartimos experiencias y sabemos cómo trabajamos.
+        Hoy queremos transformar esos vínculos en nuevas oportunidades,
+        recomendaciones genuinas y conexiones profesionales.
+      </p>
+
+      <a class="primary" href="#sumar-perfil">
+        Sumá tu perfil
+      </a>
     </section>
 
     <main>
       <h2 class="section-title">Perfiles profesionales</h2>
-      <p class="section-copy">Conocé personas, recorridos, conocimientos y habilidades que pueden generar nuevas oportunidades.</p>
+
+      <p class="section-copy">
+        Conocé personas, recorridos, conocimientos y habilidades
+        que pueden generar nuevas oportunidades.
+      </p>
+
       <div class="toolbar">
         <label class="search">
           <span aria-hidden="true">⌕</span>
-          <input id="q" type="search" placeholder="Buscar por nombre, especialidad o habilidad" autocomplete="off" disabled>
+
+          <input
+            id="q"
+            type="search"
+            placeholder="Buscar por nombre, especialidad o habilidad"
+            autocomplete="off"
+            disabled
+          >
         </label>
-        <div class="count" id="count">0 perfiles publicados</div>
+
+        <div class="count" id="count">
+          0 perfiles publicados
+        </div>
       </div>
-      <div class="filters" id="filters" aria-label="Filtros por especialidad"></div>
+
+      <div
+        class="filters"
+        id="filters"
+        aria-label="Filtros por especialidad"
+      ></div>
+
       <div class="grid" id="grid">
         <div class="empty">
           <strong>Estamos preparando este espacio</strong>
-          Los primeros perfiles aparecerán acá cuando sus titulares completen la inscripción y autoricen su publicación.
+
+          Los primeros perfiles aparecerán acá cuando sus titulares
+          completen la inscripción y autoricen su publicación.
         </div>
       </div>
     </main>
 
     <section class="notice" id="sumar-perfil">
-      <strong>¿Querés formar parte de Conexión Profesional?</strong><br>
-      Muy pronto vas a poder crear tu perfil, compartir tu recorrido profesional y elegir qué información querés mostrar públicamente. Cada perfil será revisado antes de su publicación, respetando siempre la autorización de su titular.
+      <strong>
+        ¿Querés formar parte de Conexión Profesional?
+      </strong>
+      <br>
+
+      Muy pronto vas a poder crear tu perfil, compartir tu recorrido
+      profesional y elegir qué información querés mostrar públicamente.
+      Cada perfil será revisado antes de su publicación, respetando
+      siempre la autorización de su titular.
     </section>
 
     <footer>
-      Conexión Profesional · Una iniciativa independiente de vinculación profesional · Córdoba, Argentina
+      Conexión Profesional · Una iniciativa independiente de vinculación
+      profesional · Córdoba, Argentina
     </footer>
+
   </div>
 </body>
 </html>

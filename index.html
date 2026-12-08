@@ -15,11 +15,9 @@
   <style>
     :root {
       --bg: #ffffff;
-      --bg-deep: #f5effa;
       --ink: #292333;
       --muted: #716b78;
       --line: rgba(41,35,51,.12);
-      --card: #ffffff;
       --accent: #f47721;
       --accent-deep: #d95e0b;
       --purple: #7135a5;
@@ -28,28 +26,16 @@
       --sans: "Outfit", "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
+      margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(
-          ellipse at 0% 0%,
-          rgba(244,119,33,.28),
-          transparent 48%
-        ),
-        radial-gradient(
-          ellipse at 100% 0%,
-          rgba(113,53,165,.25),
-          transparent 48%
-        ),
+        radial-gradient(ellipse at 0% 0%, rgba(244,119,33,.28), transparent 48%),
+        radial-gradient(ellipse at 100% 0%, rgba(113,53,165,.25), transparent 48%),
         #ffffff;
       color: var(--ink);
       font-family: var(--sans);
@@ -57,27 +43,16 @@
       line-height: 1.5;
     }
 
-    button, input {
-      font: inherit;
-      color: inherit;
-    }
-
-    button, a {
-      cursor: pointer;
-    }
-
-    a {
-      color: inherit;
-    }
+    button, input, textarea, select { font: inherit; }
+    button, a { cursor: pointer; }
+    a { color: inherit; }
 
     .wrap {
       width: min(1120px, calc(100% - 32px));
       margin: 0 auto;
     }
 
-    header.site {
-      padding: 48px 0 8px;
-    }
+    header.site { padding: 48px 0 8px; }
 
     .eyebrow {
       margin: 0 0 8px;
@@ -110,7 +85,7 @@
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
-      margin: 28px 0 34px;
+      margin: 28px 0 48px;
     }
 
     .intro p {
@@ -119,24 +94,39 @@
       max-width: 65ch;
     }
 
-    .primary {
+    .primary, .secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 0;
       border-radius: 999px;
-      background: var(--accent);
-      color: white;
       padding: 13px 22px;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: var(--shadow);
       transition: background .2s ease, transform .2s ease;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: var(--shadow);
     }
 
     .primary:hover {
       background: var(--accent-deep);
       transform: translateY(-2px);
+    }
+
+    .secondary {
+      background: rgba(113,53,165,.09);
+      color: var(--purple);
+    }
+
+    .secondary:hover { background: rgba(113,53,165,.16); }
+
+    .section {
+      margin: 0 0 64px;
+      scroll-margin-top: 24px;
     }
 
     .section-title {
@@ -148,7 +138,7 @@
 
     .section-copy {
       color: var(--muted);
-      margin: 0 0 18px;
+      margin: 0 0 22px;
     }
 
     .toolbar {
@@ -164,7 +154,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--card);
+      background: white;
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 12px 16px;
@@ -178,50 +168,67 @@
       background: transparent;
     }
 
-    .search input::placeholder {
-      color: #9a929f;
-    }
-
-    .count {
-      font-size: 14px;
-      color: var(--muted);
-      padding-right: 6px;
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 18px;
-      scrollbar-width: none;
-    }
-
-    .chip {
-      border: 1px solid var(--line);
-      background: transparent;
-      border-radius: 999px;
-      padding: 8px 14px;
-      white-space: nowrap;
-      color: var(--muted);
-    }
-
-    .chip[aria-pressed=true] {
-      background: var(--purple);
-      color: #ffffff;
-      border-color: var(--purple);
-    }
+    .count { font-size: 14px; color: var(--muted); }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 18px;
-      padding-bottom: 56px;
     }
+
+    .profile-card, .form-card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card h3 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .profile-card p { margin: 7px 0; }
+    .profile-profession { color: var(--purple); font-weight: 600; }
+    .profile-city { color: var(--muted); font-size: 14px; }
+
+    .profile-summary {
+      margin-top: 14px !important;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .skill {
+      padding: 5px 10px;
+      background: rgba(113,53,165,.09);
+      color: var(--purple);
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .profile-links a { color: var(--accent-deep); }
 
     .empty {
       grid-column: 1 / -1;
-      padding: 48px 20px 56px;
+      padding: 42px 20px;
       text-align: center;
       color: var(--muted);
       background: rgba(255,255,255,.78);
@@ -233,24 +240,126 @@
       display: block;
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 500;
       margin-bottom: 8px;
     }
 
-    .notice {
-      margin: 12px 0 64px;
-      padding: 20px 22px;
-      background: var(--card);
+    .form-card { max-width: 820px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label.field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
       border: 1px solid var(--line);
-      border-left: 4px solid var(--purple);
-      border-radius: 18px;
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+      outline-color: var(--purple);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .help {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 14px;
       color: var(--muted);
     }
 
-    .notice strong {
-      color: var(--ink);
+    .check-row input {
+      margin-top: 5px;
+      accent-color: var(--purple);
     }
+
+    .form-divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 24px 0;
+    }
+
+    .form-subtitle {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      margin: 0 0 16px;
+    }
+
+    .notice {
+      margin: 18px 0;
+      padding: 18px 20px;
+      background: rgba(255,255,255,.85);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--purple);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .message {
+      display: none;
+      padding: 14px 16px;
+      margin: 16px 0;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .message.success {
+      display: block;
+      background: #eaf7ed;
+      color: #205b31;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0ee;
+      color: #9a3024;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-button:hover { background: var(--accent-deep); }
+    .submit-button:disabled { opacity: .6; cursor: wait; }
 
     footer {
       padding: 0 0 30px;
@@ -259,51 +368,40 @@
     }
 
     @media(max-width:650px) {
-      header.site {
-        padding-top: 32px;
-      }
-
-      .intro {
-        align-items: stretch;
-      }
-
-      .primary {
-        width: 100%;
-      }
+      header.site { padding-top: 32px; }
+      .intro { align-items: stretch; }
+      .primary { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
     }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
+<div class="wrap">
 
-    <header class="site">
-      <p class="eyebrow">Red de talentos y experiencias</p>
+  <header class="site">
+    <p class="eyebrow">Red de talentos y experiencias</p>
+    <h1>Conexión Profesional</h1>
+    <p class="lede">
+      Una red de confianza. Mucho talento para compartir.
+      Un espacio para conectar personas, poner en valor experiencias
+      y abrir nuevas oportunidades profesionales.
+    </p>
+  </header>
 
-      <h1>Conexión Profesional</h1>
+  <section class="intro">
+    <p>
+      Nos conocemos, compartimos experiencias y sabemos cómo trabajamos.
+      Hoy queremos transformar esos vínculos en nuevas oportunidades,
+      recomendaciones genuinas y conexiones profesionales.
+    </p>
+    <a class="primary" href="#inscripcion">Sumá tu perfil</a>
+  </section>
 
-      <p class="lede">
-        Una red de confianza. Mucho talento para compartir.
-        Un espacio para conectar personas, poner en valor experiencias
-        y abrir nuevas oportunidades profesionales.
-      </p>
-    </header>
-
-    <section class="intro" aria-label="Sumar perfil">
-      <p>
-        Nos conocemos, compartimos experiencias y sabemos cómo trabajamos.
-        Hoy queremos transformar esos vínculos en nuevas oportunidades,
-        recomendaciones genuinas y conexiones profesionales.
-      </p>
-
-      <a class="primary" href="#sumar-perfil">
-        Sumá tu perfil
-      </a>
-    </section>
-
-    <main>
+  <main>
+    <section class="section" id="perfiles">
       <h2 class="section-title">Perfiles profesionales</h2>
-
       <p class="section-copy">
         Conocé personas, recorridos, conocimientos y habilidades
         que pueden generar nuevas oportunidades.
@@ -312,54 +410,529 @@
       <div class="toolbar">
         <label class="search">
           <span aria-hidden="true">⌕</span>
-
-          <input
-            id="q"
-            type="search"
+          <input id="q" type="search"
             placeholder="Buscar por nombre, especialidad o habilidad"
-            autocomplete="off"
-            disabled
-          >
+            autocomplete="off">
         </label>
-
-        <div class="count" id="count">
-          0 perfiles publicados
-        </div>
+        <div class="count" id="count">Cargando perfiles...</div>
       </div>
-
-      <div
-        class="filters"
-        id="filters"
-        aria-label="Filtros por especialidad"
-      ></div>
 
       <div class="grid" id="grid">
         <div class="empty">
-          <strong>Estamos preparando este espacio</strong>
-
-          Los primeros perfiles aparecerán acá cuando sus titulares
-          completen la inscripción y autoricen su publicación.
+          <strong>Cargando perfiles</strong>
+          Estamos buscando los perfiles publicados.
         </div>
       </div>
-    </main>
-
-    <section class="notice" id="sumar-perfil">
-      <strong>
-        ¿Querés formar parte de Conexión Profesional?
-      </strong>
-      <br>
-
-      Muy pronto vas a poder crear tu perfil, compartir tu recorrido
-      profesional y elegir qué información querés mostrar públicamente.
-      Cada perfil será revisado antes de su publicación, respetando
-      siempre la autorización de su titular.
     </section>
 
-    <footer>
-      Conexión Profesional · Una iniciativa independiente de vinculación
-      profesional · Córdoba, Argentina
-    </footer>
+    <section class="section" id="inscripcion">
+      <h2 class="section-title">Sumá tu perfil</h2>
+      <p class="section-copy">
+        Compartí tu recorrido profesional y elegí qué información
+        querés mostrar públicamente.
+      </p>
 
-  </div>
+      <div class="form-card">
+        <form id="application-form">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="full_name">Nombre y apellido *</label>
+              <input id="full_name" name="full_name" type="text" maxlength="150" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">Correo electrónico *</label>
+              <input id="email" name="email" type="email" maxlength="254" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="tel" maxlength="40">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="city">Ciudad / Provincia</label>
+              <input id="city" name="city" type="text" maxlength="120">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="profession">Profesión o área *</label>
+              <input id="profession" name="profession" type="text" maxlength="150" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="specialty">Especialidad</label>
+              <input id="specialty" name="specialty" type="text" maxlength="150">
+            </div>
+
+            <div class="field full">
+              <label class="field-label" for="summary">Presentación profesional *</label>
+              <textarea id="summary" name="summary" maxlength="1500"
+                placeholder="Contanos brevemente quién sos y qué te gustaría destacar..."
+                required></textarea>
+            </div>
+
+            <div class="field full">
+              <label class="field-label" for="experience">Experiencia laboral</label>
+              <textarea id="experience" name="experience" maxlength="4000"
+                placeholder="Puestos, responsabilidades, proyectos y logros relevantes..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label class="field-label" for="education">Formación académica</label>
+              <textarea id="education" name="education" maxlength="2000"
+                placeholder="Estudios, cursos y certificaciones..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="skills">Habilidades</label>
+              <input id="skills" name="skills" type="text" maxlength="500"
+                placeholder="Ej. Scrum, Analytics, liderazgo">
+              <span class="help">Separá las habilidades con comas.</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="linkedin_url">LinkedIn</label>
+              <input id="linkedin_url" name="linkedin_url" type="url"
+                maxlength="500" placeholder="https://www.linkedin.com/in/...">
+            </div>
+
+            <div class="field full">
+              <label class="field-label" for="photo">Fotografía (opcional)</label>
+              <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="help">JPG, PNG o WebP. Máximo 10 MB. Se almacenará de forma privada.</span>
+            </div>
+
+            <div class="field full">
+              <label class="field-label" for="cv">Currículum (opcional)</label>
+              <input id="cv" name="cv" type="file"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              <span class="help">PDF o Word. Máximo 10 MB. Se almacenará de forma privada.</span>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          <h3 class="form-subtitle">Información que querés mostrar</h3>
+
+          <label class="check-row">
+            <input type="checkbox" id="public_email">
+            <span>Autorizo que mi correo electrónico aparezca en mi perfil público.</span>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="public_phone">
+            <span>Autorizo que mi teléfono aparezca en mi perfil público.</span>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="publication_consent" required>
+            <span>
+              Autorizo a Conexión Profesional a revisar y publicar los datos
+              profesionales que compartí en este formulario. Comprendo que
+              solamente se mostrarán los campos autorizados y que mi perfil
+              será revisado antes de publicarse. *
+            </span>
+          </label>
+
+          <div class="notice">
+            Tu inscripción será revisada antes de aparecer en el sitio.
+            Tus datos de contacto solo se mostrarán si marcás las opciones
+            correspondientes. Tu CV y fotografía no serán públicos.
+          </div>
+
+          <div id="application-message" class="message" role="status"></div>
+          <button class="submit-button" id="application-submit" type="submit">
+            Enviar mi inscripción
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="recomendar">
+      <h2 class="section-title">Recomendá a alguien</h2>
+      <p class="section-copy">
+        Una referencia genuina puede ayudar a conocer mejor la experiencia
+        y la forma de trabajar de otra persona.
+      </p>
+
+      <div class="form-card">
+        <form id="recommendation-form">
+          <div class="field">
+            <label class="field-label" for="recommended_profile">¿A quién querés recomendar? *</label>
+            <select id="recommended_profile" required>
+              <option value="">Seleccioná un perfil publicado</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="recommender_name">Tu nombre y apellido *</label>
+            <input id="recommender_name" type="text" maxlength="120" required>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="relationship">¿Cómo conocés a esta persona?</label>
+            <input id="relationship" type="text" maxlength="300"
+              placeholder="Ej. Fuimos compañeros de trabajo">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="comment">Tu recomendación *</label>
+            <textarea id="comment" maxlength="2000" minlength="10"
+              placeholder="Contanos qué destacás de su trabajo, sus capacidades o su forma de relacionarse..."
+              required></textarea>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="recommendation_consent" required>
+            <span>
+              Autorizo que mi nombre y esta recomendación sean publicados
+              junto al perfil de la persona recomendada, si la administración
+              aprueba el contenido. *
+            </span>
+          </label>
+
+          <div class="notice">
+            Todas las recomendaciones serán revisadas antes de su publicación.
+          </div>
+
+          <div id="recommendation-message" class="message" role="status"></div>
+          <button class="submit-button" id="recommendation-submit" type="submit">
+            Enviar recomendación
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Conexión Profesional · Una iniciativa independiente de vinculación
+    profesional · Córdoba, Argentina
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Datos públicos de conexión del proyecto.
+  const SUPABASE_URL = "https://abgamnxdjlyemuxcqvqp.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_IRHqWivz0Wk3TaYDtjcSdg_fLaYtray";
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let profiles = [];
+
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+  const searchInput = document.getElementById("q");
+  const profileSelect = document.getElementById("recommended_profile");
+
+  function showMessage(elementId, message, type) {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.className = "message " + type;
+  }
+
+  function clearMessage(elementId) {
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    element.className = "message";
+  }
+
+  function addText(parent, tag, value, className) {
+    if (!value) return null;
+    const element = document.createElement(tag);
+    element.textContent = value;
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function addLink(parent, label, url) {
+    if (!url) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    parent.appendChild(link);
+  }
+
+  function renderProfiles() {
+    const term = searchInput.value.trim().toLowerCase();
+
+    const filtered = profiles.filter(profile => {
+      const content = [
+        profile.full_name,
+        profile.profession,
+        profile.specialty,
+        profile.city,
+        profile.summary,
+        ...(profile.skills || [])
+      ].join(" ").toLowerCase();
+
+      return content.includes(term);
+    });
+
+    grid.replaceChildren();
+    count.textContent = filtered.length +
+      (filtered.length === 1 ? " perfil publicado" : " perfiles publicados");
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      const title = document.createElement("strong");
+      title.textContent = profiles.length
+        ? "No encontramos coincidencias"
+        : "Estamos preparando este espacio";
+      empty.appendChild(title);
+      const message = document.createElement("p");
+      message.textContent = profiles.length
+        ? "Probá con otro nombre, especialidad o habilidad."
+        : "Los primeros perfiles aparecerán acá cuando sus titulares completen la inscripción y autoricen su publicación.";
+      empty.appendChild(message);
+      grid.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(profile => {
+      const card = document.createElement("article");
+      card.className = "profile-card";
+
+      addText(card, "h3", profile.full_name);
+      addText(card, "p", profile.profession, "profile-profession");
+      addText(card, "p", profile.specialty);
+      addText(card, "p", profile.city, "profile-city");
+      addText(card, "p", profile.summary, "profile-summary");
+
+      if (profile.skills && profile.skills.length) {
+        const skills = document.createElement("div");
+        skills.className = "skills";
+        profile.skills.forEach(skill => addText(skills, "span", skill, "skill"));
+        card.appendChild(skills);
+      }
+
+      const links = document.createElement("div");
+      links.className = "profile-links";
+      addLink(links, "LinkedIn", profile.linkedin_url);
+
+      if (profile.public_email) {
+        addLink(links, "Enviar correo", "mailto:" + profile.public_email);
+      }
+
+      if (profile.public_phone) {
+        addLink(links, "Contactar", "tel:" + profile.public_phone);
+      }
+
+      if (links.childNodes.length) card.appendChild(links);
+
+      const recommend = document.createElement("a");
+      recommend.className = "secondary";
+      recommend.href = "#recomendar";
+      recommend.textContent = "Recomendar a esta persona";
+      recommend.style.marginTop = "18px";
+      recommend.addEventListener("click", () => {
+        profileSelect.value = profile.id;
+      });
+      card.appendChild(recommend);
+
+      grid.appendChild(card);
+    });
+  }
+
+  async function loadProfiles() {
+    grid.innerHTML = '<div class="empty"><strong>Cargando perfiles</strong>Un momento, por favor.</div>';
+
+    const { data, error } = await db
+      .from("public_profiles")
+      .select("id, full_name, profession, specialty, city, summary, skills, linkedin_url, public_email, public_phone")
+      .eq("published", true)
+      .order("full_name", { ascending: true });
+
+    if (error) {
+      count.textContent = "No se pudieron cargar los perfiles";
+      grid.replaceChildren();
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      addText(empty, "strong", "No pudimos conectar con los perfiles");
+      addText(empty, "p", "La información no está disponible en este momento. Por favor, intentá nuevamente más tarde.");
+      grid.appendChild(empty);
+      console.error("Error al cargar perfiles:", error);
+      return;
+    }
+
+    profiles = data || [];
+
+    profileSelect.replaceChildren();
+    const firstOption = document.createElement("option");
+    firstOption.value = "";
+    firstOption.textContent = "Seleccioná un perfil publicado";
+    profileSelect.appendChild(firstOption);
+
+    profiles.forEach(profile => {
+      const option = document.createElement("option");
+      option.value = profile.id;
+      option.textContent = profile.full_name + " — " + (profile.profession || "Profesional");
+      profileSelect.appendChild(option);
+    });
+
+    renderProfiles();
+  }
+
+  function validFile(file, kind) {
+    if (!file) return true;
+
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error("El archivo " + file.name + " supera el límite de 10 MB.");
+    }
+
+    const photoTypes = ["image/jpeg", "image/png", "image/webp"];
+    const cvTypes = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ];
+
+    const allowed = kind === "photo" ? photoTypes : cvTypes;
+
+    if (!allowed.includes(file.type)) {
+      throw new Error("El formato del archivo " + file.name + " no está permitido.");
+    }
+
+    return true;
+  }
+
+  async function uploadPrivateFile(file, applicationId, kind) {
+    if (!file) return null;
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const path = "applications/" + applicationId + "/" +
+      kind + "-" + crypto.randomUUID() + "." + extension;
+
+    const { error } = await db.storage
+      .from("postulaciones")
+      .upload(path, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type
+      });
+
+    if (error) throw error;
+    return path;
+  }
+
+  document.getElementById("application-form").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("application-submit");
+    button.disabled = true;
+    button.textContent = "Enviando inscripción...";
+    clearMessage("application-message");
+
+    try {
+      const photo = document.getElementById("photo").files[0] || null;
+      const cv = document.getElementById("cv").files[0] || null;
+
+      validFile(photo, "photo");
+      validFile(cv, "cv");
+
+      const applicationId = crypto.randomUUID();
+
+      const photoPath = await uploadPrivateFile(photo, applicationId, "photo");
+      const cvPath = await uploadPrivateFile(cv, applicationId, "cv");
+
+      const skillsText = document.getElementById("skills").value;
+      const skills = skillsText
+        .split(",")
+        .map(item => item.trim())
+        .filter(Boolean);
+
+      const application = {
+        id: applicationId,
+        full_name: document.getElementById("full_name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim() || null,
+        city: document.getElementById("city").value.trim() || null,
+        profession: document.getElementById("profession").value.trim(),
+        specialty: document.getElementById("specialty").value.trim() || null,
+        summary: document.getElementById("summary").value.trim(),
+        experience: document.getElementById("experience").value.trim() || null,
+        education: document.getElementById("education").value.trim() || null,
+        skills: skills,
+        linkedin_url: document.getElementById("linkedin_url").value.trim() || null,
+        public_email: document.getElementById("public_email").checked,
+        public_phone: document.getElementById("public_phone").checked,
+        photo_path: photoPath,
+        cv_path: cvPath,
+        publication_consent: document.getElementById("publication_consent").checked,
+        status: "pending"
+      };
+
+      const { error } = await db.from("applications").insert(application);
+      if (error) throw error;
+
+      document.getElementById("application-form").reset();
+      showMessage(
+        "application-message",
+        "¡Tu inscripción fue recibida! Será revisada antes de que tu perfil aparezca publicado. Muchas gracias por sumarte.",
+        "success"
+      );
+    } catch (error) {
+      console.error("Error en la inscripción:", error);
+      showMessage(
+        "application-message",
+        "No pudimos enviar tu inscripción. " +
+        (error.message || "Intentá nuevamente más tarde."),
+        "error"
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Enviar mi inscripción";
+    }
+  });
+
+  document.getElementById("recommendation-form").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("recommendation-submit");
+    button.disabled = true;
+    button.textContent = "Enviando recomendación...";
+    clearMessage("recommendation-message");
+
+    try {
+      const recommendation = {
+        profile_id: profileSelect.value,
+        recommender_name: document.getElementById("recommender_name").value.trim(),
+        relationship: document.getElementById("relationship").value.trim() || null,
+        comment: document.getElementById("comment").value.trim(),
+        publication_consent: document.getElementById("recommendation_consent").checked,
+        status: "pending"
+      };
+
+      const { error } = await db.from("recommendations").insert(recommendation);
+      if (error) throw error;
+
+      document.getElementById("recommendation-form").reset();
+      showMessage(
+        "recommendation-message",
+        "¡Gracias por recomendar! Tu comentario quedó pendiente de revisión y no se publicará hasta ser aprobado.",
+        "success"
+      );
+    } catch (error) {
+      console.error("Error al enviar recomendación:", error);
+      showMessage(
+        "recommendation-message",
+        "No pudimos enviar la recomendación. " +
+        (error.message || "Verificá que hayas seleccionado un perfil publicado."),
+        "error"
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Enviar recomendación";
+    }
+  });
+
+  searchInput.addEventListener("input", renderProfiles);
+
+  loadProfiles();
+</script>
 </body>
 </html>

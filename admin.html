@@ -532,7 +532,7 @@
       loginButton.textContent = "Ingresar al panel";
 
       if (error) {
-        showMessage(loginMessage, "No se pudo iniciar sesión. Revisá el correo y la contraseña.");
+        showMessage(loginMessage, "Supabase informa: " + error.message);
         return;
       }
 

@@ -27,7 +27,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -184,14 +183,131 @@
       box-shadow: var(--shadow);
     }
 
+    .profile-card {
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 46px rgba(41,32,51,.13);
+    }
+
+    .profile-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: linear-gradient(135deg, rgba(244,119,33,.15), rgba(113,53,165,.15));
+    }
+
+    .profile-photo-placeholder {
+      height: 150px;
+      display: grid;
+      place-items: center;
+      color: var(--purple);
+      font-family: var(--serif);
+      font-size: 42px;
+      background: linear-gradient(135deg, rgba(244,119,33,.13), rgba(113,53,165,.13));
+    }
+
+    .profile-card-content { padding: 18px 20px 20px; }
+
     .profile-card h3 {
       margin: 0 0 4px;
       font-family: var(--serif);
-      font-size: 25px;
+      font-size: 23px;
       font-weight: 500;
     }
 
-    .profile-card p { margin: 7px 0; }
+    .profile-card p { margin: 5px 0; }
+
+    .profile-card .profile-summary,
+    .profile-card .skills,
+    .profile-card .profile-links {
+      display: none;
+    }
+
+    .card-hint {
+      display: block;
+      margin-top: 12px;
+      color: var(--accent-deep);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .profile-dialog {
+      width: min(720px, calc(100% - 28px));
+      max-height: min(88vh, 900px);
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 0;
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(25,18,35,.25);
+    }
+
+    .profile-dialog::backdrop { background: rgba(28,22,36,.62); }
+
+    .dialog-photo {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dialog-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px -52px 0;
+      z-index: 2;
+      border: 0;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      background: white;
+      color: var(--ink);
+      font-size: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .dialog-content { padding: 24px; }
+
+    .dialog-content h2 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      margin: 0 0 4px;
+    }
+
+    .detail-block { margin: 20px 0; }
+
+    .detail-block h3 {
+      margin: 0 0 6px;
+      color: var(--purple);
+      font-size: 15px;
+    }
+
+    .detail-block p {
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
     .profile-profession { color: var(--purple); font-weight: 600; }
     .profile-city { color: var(--muted); font-size: 14px; }
 
@@ -534,10 +650,20 @@
             </span>
           </label>
 
+          <label class="check-row">
+            <input type="checkbox" id="photo_consent">
+            <span>
+              Autorizo expresamente que mi fotografía aparezca en mi perfil público
+              si mi inscripción es aprobada. Si no marco esta opción, la foto
+              quedará privada y no se mostrará.
+            </span>
+          </label>
+
           <div class="notice">
             Tu inscripción será revisada antes de aparecer en el sitio.
-            Tus datos de contacto solo se mostrarán si marcás las opciones
-            correspondientes. Tu CV y fotografía no serán públicos.
+            Tu CV siempre será privado. La fotografía solo se mostrará si
+            otorgás autorización expresa y la administración aprueba tu perfil.
+            Tus datos de contacto solo se mostrarán si marcás las opciones correspondientes.
           </div>
 
           <div id="application-message" class="message" role="status"></div>
@@ -602,6 +728,11 @@
         </form>
       </div>
     </section>
+
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="dialog-name">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Cerrar">×</button>
+      <div id="dialog-body"></div>
+    </dialog>
   </main>
 
   <footer>
@@ -612,7 +743,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // Datos públicos de conexión del proyecto.
   const SUPABASE_URL = "https://abgamnxdjlyemuxcqvqp.supabase.co";
   const SUPABASE_KEY = "sb_publishable_IRHqWivz0Wk3TaYDtjcSdg_fLaYtray";
 
@@ -624,6 +754,8 @@
   const count = document.getElementById("count");
   const searchInput = document.getElementById("q");
   const profileSelect = document.getElementById("recommended_profile");
+  const profileDialog = document.getElementById("profile-dialog");
+  const dialogBody = document.getElementById("dialog-body");
 
   function showMessage(elementId, message, type) {
     const element = document.getElementById(elementId);
@@ -656,6 +788,95 @@
     parent.appendChild(link);
   }
 
+  function appendDetail(parent, title, value) {
+    if (!value || (Array.isArray(value) && !value.length)) return;
+
+    const section = document.createElement("section");
+    section.className = "detail-block";
+
+    addText(section, "h3", title);
+    addText(section, "p", Array.isArray(value) ? value.join(" · ") : value);
+
+    parent.appendChild(section);
+  }
+
+  function openProfile(profile) {
+    dialogBody.replaceChildren();
+
+    const content = document.createElement("div");
+
+    if (profile.photo_consent && profile.public_photo_path) {
+      const photo = document.createElement("img");
+      photo.className = "dialog-photo";
+      photo.src = profile.public_photo_path;
+      photo.alt = "Fotografía de " + profile.full_name;
+      content.appendChild(photo);
+    }
+
+    const details = document.createElement("div");
+    details.className = "dialog-content";
+
+    const dialogTitle = addText(details, "h2", profile.full_name);
+    dialogTitle.id = "dialog-name";
+
+    addText(details, "p", profile.profession, "profile-profession");
+    addText(details, "p", profile.specialty);
+    addText(details, "p", profile.city, "profile-city");
+
+    appendDetail(details, "Presentación", profile.summary);
+    appendDetail(details, "Experiencia laboral", profile.experience);
+    appendDetail(details, "Formación académica", profile.education);
+    appendDetail(details, "Habilidades", profile.skills);
+
+    const links = document.createElement("div");
+    links.className = "profile-links";
+
+    addLink(links, "Ver perfil de LinkedIn", profile.linkedin_url);
+
+    if (profile.public_email) {
+      addLink(links, "Enviar correo", "mailto:" + profile.public_email);
+    }
+
+    if (profile.public_phone) {
+      addLink(links, "Contactar por teléfono", "tel:" + profile.public_phone);
+    }
+
+    if (links.childNodes.length) {
+      details.appendChild(links);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "dialog-actions";
+
+    const recommend = document.createElement("a");
+    recommend.className = "primary";
+    recommend.href = "#recomendar";
+    recommend.textContent = "Recomendar a esta persona";
+
+    recommend.addEventListener("click", () => {
+      profileSelect.value = profile.id;
+      profileDialog.close();
+    });
+
+    actions.appendChild(recommend);
+    details.appendChild(actions);
+
+    content.appendChild(details);
+    dialogBody.appendChild(content);
+
+    profileDialog.showModal();
+  }
+
+  document.getElementById("dialog-close").addEventListener("click", () => {
+    profileDialog.close();
+  });
+
+  profileDialog.addEventListener("click", event => {
+    if (event.target === profileDialog) {
+      profileDialog.close();
+    }
+  });
+
   function renderProfiles() {
     const term = searchInput.value.trim().toLowerCase();
 
@@ -673,21 +894,26 @@
     });
 
     grid.replaceChildren();
+
     count.textContent = filtered.length +
       (filtered.length === 1 ? " perfil publicado" : " perfiles publicados");
 
     if (!filtered.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
+
       const title = document.createElement("strong");
       title.textContent = profiles.length
         ? "No encontramos coincidencias"
         : "Estamos preparando este espacio";
+
       empty.appendChild(title);
+
       const message = document.createElement("p");
       message.textContent = profiles.length
         ? "Probá con otro nombre, especialidad o habilidad."
         : "Los primeros perfiles aparecerán acá cuando sus titulares completen la inscripción y autoricen su publicación.";
+
       empty.appendChild(message);
       grid.appendChild(empty);
       return;
@@ -696,43 +922,45 @@
     filtered.forEach(profile => {
       const card = document.createElement("article");
       card.className = "profile-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "Ver perfil completo de " + profile.full_name);
 
-      addText(card, "h3", profile.full_name);
-      addText(card, "p", profile.profession, "profile-profession");
-      addText(card, "p", profile.specialty);
-      addText(card, "p", profile.city, "profile-city");
-      addText(card, "p", profile.summary, "profile-summary");
-
-      if (profile.skills && profile.skills.length) {
-        const skills = document.createElement("div");
-        skills.className = "skills";
-        profile.skills.forEach(skill => addText(skills, "span", skill, "skill"));
-        card.appendChild(skills);
+      if (profile.photo_consent && profile.public_photo_path) {
+        const photo = document.createElement("img");
+        photo.className = "profile-photo";
+        photo.src = profile.public_photo_path;
+        photo.alt = "Fotografía de " + profile.full_name;
+        photo.loading = "lazy";
+        photo.onerror = () => photo.remove();
+        card.appendChild(photo);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "profile-photo-placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.textContent = (profile.full_name || "P").trim().charAt(0).toUpperCase();
+        card.appendChild(placeholder);
       }
 
-      const links = document.createElement("div");
-      links.className = "profile-links";
-      addLink(links, "LinkedIn", profile.linkedin_url);
+      const cardContent = document.createElement("div");
+      cardContent.className = "profile-card-content";
 
-      if (profile.public_email) {
-        addLink(links, "Enviar correo", "mailto:" + profile.public_email);
-      }
+      addText(cardContent, "h3", profile.full_name);
+      addText(cardContent, "p", profile.profession, "profile-profession");
+      addText(cardContent, "p", profile.specialty);
+      addText(cardContent, "p", profile.city, "profile-city");
+      addText(cardContent, "span", "Ver perfil completo", "card-hint");
 
-      if (profile.public_phone) {
-        addLink(links, "Contactar", "tel:" + profile.public_phone);
-      }
+      card.appendChild(cardContent);
 
-      if (links.childNodes.length) card.appendChild(links);
+      card.addEventListener("click", () => openProfile(profile));
 
-      const recommend = document.createElement("a");
-      recommend.className = "secondary";
-      recommend.href = "#recomendar";
-      recommend.textContent = "Recomendar a esta persona";
-      recommend.style.marginTop = "18px";
-      recommend.addEventListener("click", () => {
-        profileSelect.value = profile.id;
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openProfile(profile);
+        }
       });
-      card.appendChild(recommend);
 
       grid.appendChild(card);
     });
@@ -743,17 +971,20 @@
 
     const { data, error } = await db
       .from("public_profiles")
-      .select("id, full_name, profession, specialty, city, summary, skills, linkedin_url, public_email, public_phone")
+      .select("id, full_name, profession, specialty, city, summary, experience, education, skills, linkedin_url, public_email, public_phone, photo_consent, public_photo_path")
       .eq("published", true)
       .order("full_name", { ascending: true });
 
     if (error) {
       count.textContent = "No se pudieron cargar los perfiles";
       grid.replaceChildren();
+
       const empty = document.createElement("div");
       empty.className = "empty";
+
       addText(empty, "strong", "No pudimos conectar con los perfiles");
       addText(empty, "p", "La información no está disponible en este momento. Por favor, intentá nuevamente más tarde.");
+
       grid.appendChild(empty);
       console.error("Error al cargar perfiles:", error);
       return;
@@ -762,6 +993,7 @@
     profiles = data || [];
 
     profileSelect.replaceChildren();
+
     const firstOption = document.createElement("option");
     firstOption.value = "";
     firstOption.textContent = "Seleccioná un perfil publicado";
@@ -785,6 +1017,7 @@
     }
 
     const photoTypes = ["image/jpeg", "image/png", "image/webp"];
+
     const cvTypes = [
       "application/pdf",
       "application/msword",
@@ -804,6 +1037,7 @@
     if (!file) return null;
 
     const extension = file.name.split(".").pop().toLowerCase();
+
     const path = "applications/" + applicationId + "/" +
       kind + "-" + crypto.randomUUID() + "." + extension;
 
@@ -816,6 +1050,7 @@
       });
 
     if (error) throw error;
+
     return path;
   }
 
@@ -840,6 +1075,7 @@
       const cvPath = await uploadPrivateFile(cv, applicationId, "cv");
 
       const skillsText = document.getElementById("skills").value;
+
       const skills = skillsText
         .split(",")
         .map(item => item.trim())
@@ -862,27 +1098,33 @@
         public_phone: document.getElementById("public_phone").checked,
         photo_path: photoPath,
         cv_path: cvPath,
+        photo_consent: document.getElementById("photo_consent").checked,
         publication_consent: document.getElementById("publication_consent").checked,
         status: "pending"
       };
 
       const { error } = await db.from("applications").insert(application);
+
       if (error) throw error;
 
       document.getElementById("application-form").reset();
+
       showMessage(
         "application-message",
         "¡Tu inscripción fue recibida! Será revisada antes de que tu perfil aparezca publicado. Muchas gracias por sumarte.",
         "success"
       );
+
     } catch (error) {
       console.error("Error en la inscripción:", error);
+
       showMessage(
         "application-message",
         "No pudimos enviar tu inscripción. " +
         (error.message || "Intentá nuevamente más tarde."),
         "error"
       );
+
     } finally {
       button.disabled = false;
       button.textContent = "Enviar mi inscripción";
@@ -908,22 +1150,27 @@
       };
 
       const { error } = await db.from("recommendations").insert(recommendation);
+
       if (error) throw error;
 
       document.getElementById("recommendation-form").reset();
+
       showMessage(
         "recommendation-message",
         "¡Gracias por recomendar! Tu comentario quedó pendiente de revisión y no se publicará hasta ser aprobado.",
         "success"
       );
+
     } catch (error) {
       console.error("Error al enviar recomendación:", error);
+
       showMessage(
         "recommendation-message",
         "No pudimos enviar la recomendación. " +
         (error.message || "Verificá que hayas seleccionado un perfil publicado."),
         "error"
       );
+
     } finally {
       button.disabled = false;
       button.textContent = "Enviar recomendación";

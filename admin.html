@@ -598,8 +598,7 @@
       `;
     }).join("");
   }
-
-  recommendationsList.addEventListener("click",async event => {
+  recommendationsList.addEventListener("click", async event => {
     const button = event.target.closest("button");
     if (!button) return;
 
@@ -607,22 +606,63 @@
     const action = button.dataset.recAction;
     if (!id || !action) return;
 
-    if (action === "reject" && !confirm("¿Confirmás que querés rechazar esta recomendación?")) return;
+    if (
+      action === "reject" &&
+      !confirm("¿Confirmás que querés rechazar esta recomendación?")
+    ) return;
 
     button.disabled = true;
-    const {error} = await db.from("recommendations")
-      .update({status:action === "approve" ? "approved" : "rejected"})
-      .eq("id",id);
-    button.disabled = false;
+
+    const { error } = await db.from("recommendations")
+      .update({
+        status: action === "approve" ? "approved" : "rejected"
+      })
+      .eq("id", id);
 
     if (error) {
-      showMessage(dashboardMessage,"No se pudo actualizar la recomendación: " + error.message);
+      button.disabled = false;
+      showMessage(
+        dashboardMessage,
+        "No se pudo actualizar la recomendación: " + error.message
+      );
       return;
     }
 
-    showMessage(dashboardMessage,"La recomendación fue actualizada.","success");
+    if (action === "approve") {
+      const { error: emailError } = await db.functions.invoke(
+        "hyper-handler",
+        {
+          body: {
+            recommendation_id: id
+          }
+        }
+      );
+
+      if (emailError) {
+        showMessage(
+          dashboardMessage,
+          "La recomendación fue aprobada, pero no se pudo enviar el correo: " +
+          emailError.message
+        );
+      } else {
+        showMessage(
+          dashboardMessage,
+          "¡Recomendación aprobada y notificación enviada!",
+          "success"
+        );
+      }
+    } else {
+      showMessage(
+        dashboardMessage,
+        "La recomendación fue rechazada.",
+        "success"
+      );
+    }
+
+    button.disabled = false;
     await loadRecommendations();
   });
+
 
   statusFilter.addEventListener("change",loadApplications);
 

@@ -294,6 +294,41 @@
       line-height:1.5;
     }
 
+    .photo-editor {
+      margin:22px 0;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fcfafc;
+    }
+
+    .photo-editor h3 {
+      font-family:'Fraunces',serif;
+      margin-bottom:8px;
+    }
+
+    .photo-preview {
+      display:block;
+      width:180px;
+      height:180px;
+      object-fit:cover;
+      border-radius:14px;
+      border:1px solid var(--line);
+      margin:12px 0;
+      background:#f2edf6;
+    }
+
+    .photo-editor input[type="file"] {
+      background:white;
+    }
+
+    .photo-help {
+      font-size:13px;
+      line-height:1.5;
+      color:var(--muted);
+      margin-top:8px;
+    }
+
     footer {
       text-align:center;
       color:var(--muted);
@@ -438,6 +473,56 @@
         <div class="field">
           <label for="editPublicPhone">Teléfono público</label>
           <input id="editPublicPhone" type="tel" placeholder="Dejar vacío si no está autorizado">
+        </div>
+
+        <!-- REEMPLAZO DE FOTOGRAFÍA -->
+
+        <div class="photo-editor">
+          <h3>Fotografía del perfil</h3>
+
+          <p class="photo-help">
+            Desde aquí podés reemplazar la fotografía pública de esta persona.
+            La nueva imagen sustituirá a la anterior.
+          </p>
+
+          <img
+            id="currentProfilePhoto"
+            class="photo-preview hidden"
+            alt="Fotografía actual del perfil"
+          >
+
+          <p id="photoEditorStatus" class="photo-help">
+            Seleccioná un perfil para consultar su fotografía.
+          </p>
+
+          <div id="photoUploadArea" class="hidden">
+            <div class="field">
+              <label for="newProfilePhoto">Elegir nueva fotografía</label>
+              <input
+                id="newProfilePhoto"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              >
+            </div>
+
+            <img
+              id="newProfilePhotoPreview"
+              class="photo-preview hidden"
+              alt="Vista previa de la nueva fotografía"
+            >
+
+            <p class="photo-help">
+              Formatos permitidos: JPG, PNG y WEBP. Tamaño máximo: 5 MB.
+            </p>
+
+            <button
+              id="replacePhotoButton"
+              class="btn btn-primary"
+              type="button"
+            >
+              Reemplazar fotografía
+            </button>
+          </div>
         </div>
 
         <p class="note">
@@ -657,12 +742,311 @@
     document.getElementById(id).value = value ?? "";
   }
 
+  // ELEMENTOS DEL EDITOR DE FOTOGRAFÍA
+
+  const currentProfilePhoto = document.getElementById("currentProfilePhoto");
+  const newProfilePhoto = document.getElementById("newProfilePhoto");
+  const newProfilePhotoPreview = document.getElementById("newProfilePhotoPreview");
+  const photoEditorStatus = document.getElementById("photoEditorStatus");
+  const photoUploadArea = document.getElementById("photoUploadArea");
+  const replacePhotoButton = document.getElementById("replacePhotoButton");
+
+  let selectedPhotoFile = null;
+  let previewObjectUrl = null;
+
+  function resetPhotoEditor() {
+    selectedPhotoFile = null;
+    newProfilePhoto.value = "";
+
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+
+    newProfilePhotoPreview.removeAttribute("src");
+    newProfilePhotoPreview.classList.add("hidden");
+
+    currentProfilePhoto.removeAttribute("src");
+    currentProfilePhoto.classList.add("hidden");
+
+    photoUploadArea.classList.add("hidden");
+
+    photoEditorStatus.textContent =
+      "Seleccioná un perfil para consultar su fotografía.";
+  }
+
+  function showProfilePhotoEditor(profile) {
+    resetPhotoEditor();
+
+    if (!profile) return;
+
+    if (!profile.photo_consent) {
+      photoEditorStatus.textContent =
+        "Este perfil no tiene autorización para publicar fotografías. No es posible cargar una imagen pública.";
+      return;
+    }
+
+    photoUploadArea.classList.remove("hidden");
+
+    if (profile.public_photo_path) {
+      currentProfilePhoto.src = profile.public_photo_path;
+      currentProfilePhoto.classList.remove("hidden");
+
+      photoEditorStatus.textContent =
+        "Fotografía actual del perfil. Podés elegir otra para reemplazarla.";
+    } else {
+      photoEditorStatus.textContent =
+        "Este perfil tiene autorización fotográfica, pero todavía no tiene una imagen pública.";
+    }
+  }
+
+  newProfilePhoto.addEventListener("change", () => {
+    selectedPhotoFile = newProfilePhoto.files?.[0] || null;
+
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+
+    newProfilePhotoPreview.classList.add("hidden");
+
+    if (!selectedPhotoFile) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(selectedPhotoFile.type)) {
+      selectedPhotoFile = null;
+      newProfilePhoto.value = "";
+
+      showMessage(
+        editProfileMessage,
+        "Elegí una imagen JPG, PNG o WEBP."
+      );
+      return;
+    }
+
+    if (selectedPhotoFile.size > 5 * 1024 * 1024) {
+      selectedPhotoFile = null;
+      newProfilePhoto.value = "";
+
+      showMessage(
+        editProfileMessage,
+        "La imagen supera los 5 MB permitidos. Elegí una fotografía más liviana."
+      );
+      return;
+    }
+
+    clearMessage(editProfileMessage);
+
+    previewObjectUrl = URL.createObjectURL(selectedPhotoFile);
+    newProfilePhotoPreview.src = previewObjectUrl;
+    newProfilePhotoPreview.classList.remove("hidden");
+  });
+
+  function getOldPhotoStoragePath(publicUrl) {
+    if (!publicUrl) return null;
+
+    const marker = "/storage/v1/object/public/fotos-perfiles/";
+    const position = publicUrl.indexOf(marker);
+
+    if (position === -1) return null;
+
+    try {
+      return decodeURIComponent(
+        publicUrl.slice(position + marker.length).split("?")[0]
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  replacePhotoButton.addEventListener("click", async () => {
+    const selectedId = editProfileSelect.value;
+
+    const profile = editableProfiles.find(
+      item => item.id === selectedId
+    );
+
+    if (!profile) {
+      showMessage(
+        editProfileMessage,
+        "Primero seleccioná un perfil publicado."
+      );
+      return;
+    }
+
+    if (!profile.photo_consent) {
+      showMessage(
+        editProfileMessage,
+        "Este perfil no tiene autorización para publicar fotografías."
+      );
+      return;
+    }
+
+    if (!selectedPhotoFile) {
+      showMessage(
+        editProfileMessage,
+        "Primero elegí la nueva fotografía desde tu computadora."
+      );
+      return;
+    }
+
+    if (!confirm(
+      "¿Confirmás que querés reemplazar la fotografía actual de " +
+      profile.full_name +
+      "? La nueva imagen pasará a ser la fotografía pública del perfil."
+    )) return;
+
+    replacePhotoButton.disabled = true;
+    replacePhotoButton.textContent = "Reemplazando fotografía...";
+
+    let newStoragePath = null;
+
+    try {
+      const extensionByType = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+
+      const extension = extensionByType[selectedPhotoFile.type];
+
+      if (!extension) {
+        throw new Error("El formato de imagen no está permitido.");
+      }
+
+      const applicationId = profile.application_id || profile.id;
+
+      // Nombre único para evitar problemas de caché del navegador.
+
+      const destination =
+        `profiles/${applicationId}/photo-${Date.now()}.${extension}`;
+
+      newStoragePath = destination;
+
+      const oldStoragePath = getOldPhotoStoragePath(
+        profile.public_photo_path
+      );
+
+      // SUBIR LA NUEVA FOTOGRAFÍA
+
+      const {error:uploadError} = await db.storage
+        .from("fotos-perfiles")
+        .upload(destination, selectedPhotoFile, {
+          upsert:false,
+          contentType:selectedPhotoFile.type
+        });
+
+      if (uploadError) {
+        throw new Error(
+          "No se pudo subir la nueva fotografía: " + uploadError.message
+        );
+      }
+
+      const {data:publicData} = db.storage
+        .from("fotos-perfiles")
+        .getPublicUrl(destination);
+
+      if (!publicData?.publicUrl) {
+        throw new Error(
+          "No se pudo obtener la dirección pública de la fotografía."
+        );
+      }
+
+      // ACTUALIZAR EL PERFIL PÚBLICO
+
+      const {error:updateError} = await db.from("public_profiles")
+        .update({
+          public_photo_path: publicData.publicUrl,
+          photo_consent: true
+        })
+        .eq("id", selectedId);
+
+      if (updateError) {
+        // Intentar retirar la nueva imagen si no se pudo actualizar el perfil.
+
+        await db.storage
+          .from("fotos-perfiles")
+          .remove([destination]);
+
+        newStoragePath = null;
+
+        throw new Error(
+          "No se pudo actualizar el perfil: " + updateError.message
+        );
+      }
+
+      // LA NUEVA FOTO YA ESTÁ ASOCIADA AL PERFIL.
+      // INTENTAR ELIMINAR EL ARCHIVO ANTERIOR.
+
+      let oldPhotoRemoved = true;
+
+      if (oldStoragePath && oldStoragePath !== destination) {
+        const {error:removeError} = await db.storage
+          .from("fotos-perfiles")
+          .remove([oldStoragePath]);
+
+        if (removeError) {
+          oldPhotoRemoved = false;
+          console.warn(
+            "No se pudo retirar la fotografía anterior:",
+            removeError.message
+          );
+        }
+      }
+
+      selectedPhotoFile = null;
+      newProfilePhoto.value = "";
+
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+      }
+
+      newProfilePhotoPreview.classList.add("hidden");
+
+      // RECARGAR EL PERFIL Y SU NUEVA FOTOGRAFÍA.
+
+      await loadEditableProfiles(selectedId);
+
+      showMessage(
+        editProfileMessage,
+        oldPhotoRemoved
+          ? "¡Fotografía reemplazada correctamente! La nueva imagen ya está publicada."
+          : "La nueva fotografía ya está publicada y reemplazó a la anterior en el perfil. No se pudo eliminar el archivo anterior del almacenamiento.",
+        "success"
+      );
+
+      showMessage(
+        dashboardMessage,
+        "Se actualizó la fotografía de " + profile.full_name + ".",
+        "success"
+      );
+
+    } catch (error) {
+      showMessage(
+        editProfileMessage,
+        "No se pudo reemplazar la fotografía: " + error.message
+      );
+
+    } finally {
+      replacePhotoButton.disabled = false;
+      replacePhotoButton.textContent = "Reemplazar fotografía";
+    }
+  });
+
   function fillProfileEditor(profile) {
     if (!profile) {
       editProfileForm.classList.add("hidden");
       editProfileEmpty.classList.remove("hidden");
       editProfileEmpty.textContent =
         "Seleccioná un perfil para comenzar a editarlo.";
+
+      showProfilePhotoEditor(null);
       clearMessage(editProfileMessage);
       return;
     }
@@ -686,6 +1070,8 @@
     setEditField("editPublicEmail", profile.public_email);
     setEditField("editPublicPhone", profile.public_phone);
 
+    showProfilePhotoEditor(profile);
+
     editProfileEmpty.classList.add("hidden");
     editProfileForm.classList.remove("hidden");
     clearMessage(editProfileMessage);
@@ -696,7 +1082,7 @@
       '<option value="">Cargando perfiles...</option>';
 
     const {data,error} = await db.from("public_profiles")
-      .select("id,full_name,profession,specialty,city,summary,experience,education,skills,linkedin_url,public_email,public_phone")
+      .select("id,application_id,full_name,profession,specialty,city,summary,experience,education,skills,linkedin_url,public_email,public_phone,photo_consent,public_photo_path")
       .eq("published",true)
       .order("full_name",{ascending:true});
 
@@ -869,7 +1255,7 @@
     );
   });
 
-  // PUBLICAR FOTOGRAFÍA AUTORIZADA
+  // PUBLICAR FOTOGRAFÍA AUTORIZADA DESDE UNA POSTULACIÓN
 
   async function publishProfilePhoto(application) {
     if (!application.photo_consent) {
@@ -1134,6 +1520,7 @@
       );
 
       await loadApplications();
+      await loadEditableProfiles();
 
     } catch (error) {
       showMessage(

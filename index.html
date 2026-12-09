@@ -301,6 +301,32 @@
       margin: 0;
     }
 
+    .recommendation-item {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      background: rgba(244,119,33,.035);
+    }
+
+    .recommendation-comment {
+      margin-bottom: 10px !important;
+      line-height: 1.6;
+    }
+
+    .recommendation-author {
+      display: block;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .recommendation-relationship {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px !important;
+    }
+
     .dialog-actions {
       display: flex;
       flex-wrap: wrap;
@@ -800,7 +826,7 @@
     parent.appendChild(section);
   }
 
-  function openProfile(profile) {
+  async function openProfile(profile) {
     dialogBody.replaceChildren();
 
     const content = document.createElement("div");
@@ -861,10 +887,45 @@
     actions.appendChild(recommend);
     details.appendChild(actions);
 
+    // Sección de recomendaciones aprobadas
+    const recommendationsSection = document.createElement("section");
+    recommendationsSection.className = "detail-block recommendations-section";
+    addText(recommendationsSection, "h3", "Recomendaciones de la comunidad");
+    addText(recommendationsSection, "p", "Cargando recomendaciones...", "recommendations-loading");
+    details.appendChild(recommendationsSection);
+
     content.appendChild(details);
     dialogBody.appendChild(content);
 
     profileDialog.showModal();
+
+    const { data: recommendations, error: recommendationsError } = await db
+      .from("recommendations")
+      .select("recommender_name, relationship, comment, created_at")
+      .eq("profile_id", profile.id)
+      .eq("status", "approved")
+      .eq("publication_consent", true)
+      .order("created_at", { ascending: false });
+
+    recommendationsSection.replaceChildren();
+    addText(recommendationsSection, "h3", "Recomendaciones de la comunidad");
+
+    if (recommendationsError) {
+      addText(recommendationsSection, "p", "No pudimos cargar las recomendaciones en este momento.");
+    } else if (!recommendations || recommendations.length === 0) {
+      addText(recommendationsSection, "p", "Este perfil todavía no tiene recomendaciones publicadas.");
+    } else {
+      recommendations.forEach(recommendation => {
+        const item = document.createElement("article");
+        item.className = "recommendation-item";
+        addText(item, "p", "“" + recommendation.comment + "”", "recommendation-comment");
+        addText(item, "strong", recommendation.recommender_name, "recommendation-author");
+        if (recommendation.relationship) {
+          addText(item, "p", recommendation.relationship, "recommendation-relationship");
+        }
+        recommendationsSection.appendChild(item);
+      });
+    }
   }
 
   document.getElementById("dialog-close").addEventListener("click", () => {

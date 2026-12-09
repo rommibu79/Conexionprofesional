@@ -885,6 +885,19 @@
     });
 
     actions.appendChild(recommend);
+        const updateRequest = document.createElement("a");
+    updateRequest.className = "primary";
+    updateRequest.href =
+      "mailto:tecnofull.lavalleja.cba@gmail.com" +
+      "?subject=" + encodeURIComponent("Solicitud de actualización de perfil - " + profile.full_name) +
+      "&body=" + encodeURIComponent(
+        "Hola, quiero solicitar una actualización de mi perfil en Conexión Profesional.\n\n" +
+        "Nombre del perfil: " + profile.full_name + "\n\n" +
+        "Cambios que solicito:\n\n" +
+        "Muchas gracias."
+      );
+    updateRequest.textContent = "Solicitar actualización";
+    actions.appendChild(updateRequest);
     details.appendChild(actions);
 
     // Sección de recomendaciones aprobadas

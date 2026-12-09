@@ -14,64 +14,294 @@
 
   <style>
     :root {
-      --orange:#f47721; --purple:#7135a5; --ink:#292333;
-      --muted:#716b78; --line:#eee9f1; --white:#fff;
-      --green:#238653; --red:#c74747; --yellow:#a76c0c;
+      --orange:#f47721;
+      --purple:#7135a5;
+      --ink:#292333;
+      --muted:#716b78;
+      --line:#eee9f1;
+      --white:#fff;
+      --green:#238653;
+      --red:#c74747;
+      --yellow:#a76c0c;
     }
+
     * { box-sizing:border-box; }
+
     body {
-      margin:0; min-height:100vh; font-family:'Outfit',sans-serif;
+      margin:0;
+      min-height:100vh;
+      font-family:'Outfit',sans-serif;
       color:var(--ink);
       background:
         radial-gradient(circle at 5% 5%,rgba(244,119,33,.10),transparent 28%),
         radial-gradient(circle at 95% 10%,rgba(113,53,165,.10),transparent 30%),#fff;
     }
-    button,input,select { font:inherit; }
-    .container { width:min(1100px,calc(100% - 36px)); margin:0 auto; }
-    header { padding:28px 0; border-bottom:1px solid var(--line); background:rgba(255,255,255,.82); }
-    .brand { font-family:'Fraunces',serif; font-size:27px; color:var(--purple); margin:0; }
-    .eyebrow { color:var(--orange); font-size:12px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:7px; }
+
+    button,input,select,textarea { font:inherit; }
+
+    .container {
+      width:min(1100px,calc(100% - 36px));
+      margin:0 auto;
+    }
+
+    header {
+      padding:28px 0;
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.82);
+    }
+
+    .brand {
+      font-family:'Fraunces',serif;
+      font-size:27px;
+      color:var(--purple);
+      margin:0;
+    }
+
+    .eyebrow {
+      color:var(--orange);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:1.8px;
+      text-transform:uppercase;
+      margin-bottom:7px;
+    }
+
     main { padding:38px 0 70px; }
+
     h1,h2,h3,p { margin-top:0; }
-    h1 { font-family:'Fraunces',serif; font-size:clamp(30px,5vw,42px); margin-bottom:8px; }
-    h2 { font-family:'Fraunces',serif; font-size:25px; margin-bottom:8px; }
-    .subtitle { color:var(--muted); line-height:1.6; }
-    .panel { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:25px; box-shadow:0 12px 35px rgba(41,35,51,.05); }
-    .login-wrap { max-width:440px; margin:35px auto; }
+
+    h1 {
+      font-family:'Fraunces',serif;
+      font-size:clamp(30px,5vw,42px);
+      margin-bottom:8px;
+    }
+
+    h2 {
+      font-family:'Fraunces',serif;
+      font-size:25px;
+      margin-bottom:8px;
+    }
+
+    .subtitle {
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .panel {
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:25px;
+      box-shadow:0 12px 35px rgba(41,35,51,.05);
+    }
+
+    .login-wrap {
+      max-width:440px;
+      margin:35px auto;
+    }
+
     .field { margin:18px 0; }
-    label { display:block; font-weight:600; font-size:14px; margin-bottom:7px; }
-    input,select { width:100%; padding:13px 14px; border:1px solid #ded8e3; border-radius:10px; background:white; color:var(--ink); outline:none; }
-    input:focus,select:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(113,53,165,.10); }
-    .btn { border:0; border-radius:10px; padding:11px 16px; cursor:pointer; font-weight:600; transition:.2s; }
-    .btn:disabled { opacity:.55; cursor:not-allowed; }
-    .btn-primary { background:var(--purple); color:white; }
+
+    label {
+      display:block;
+      font-weight:600;
+      font-size:14px;
+      margin-bottom:7px;
+    }
+
+    input,select,textarea {
+      width:100%;
+      padding:13px 14px;
+      border:1px solid #ded8e3;
+      border-radius:10px;
+      background:white;
+      color:var(--ink);
+      outline:none;
+    }
+
+    textarea {
+      resize:vertical;
+      min-height:90px;
+      line-height:1.5;
+    }
+
+    input:focus,select:focus,textarea:focus {
+      border-color:var(--purple);
+      box-shadow:0 0 0 3px rgba(113,53,165,.10);
+    }
+
+    .btn {
+      border:0;
+      border-radius:10px;
+      padding:11px 16px;
+      cursor:pointer;
+      font-weight:600;
+      transition:.2s;
+    }
+
+    .btn:disabled {
+      opacity:.55;
+      cursor:not-allowed;
+    }
+
+    .btn-primary {
+      background:var(--purple);
+      color:white;
+    }
+
     .btn-primary:hover { background:#5e2c8b; }
-    .btn-light { background:#f2edf6; color:var(--purple); }
-    .btn-danger { background:#fff0f0; color:var(--red); }
-    .btn-success { background:#eaf7ef; color:var(--green); }
-    .btn-small { padding:8px 11px; font-size:13px; }
+
+    .btn-light {
+      background:#f2edf6;
+      color:var(--purple);
+    }
+
+    .btn-danger {
+      background:#fff0f0;
+      color:var(--red);
+    }
+
+    .btn-success {
+      background:#eaf7ef;
+      color:var(--green);
+    }
+
+    .btn-orange {
+      background:#fff0e5;
+      color:#b95712;
+    }
+
+    .btn-small {
+      padding:8px 11px;
+      font-size:13px;
+    }
+
     .full { width:100%; }
-    .message { padding:12px 14px; border-radius:10px; margin:15px 0; font-size:14px; line-height:1.5; display:none; }
-    .message.error { display:block; background:#fff0f0; color:#9d3030; }
-    .message.success { display:block; background:#eaf7ef; color:#206c43; }
+
+    .message {
+      padding:12px 14px;
+      border-radius:10px;
+      margin:15px 0;
+      font-size:14px;
+      line-height:1.5;
+      display:none;
+    }
+
+    .message.error {
+      display:block;
+      background:#fff0f0;
+      color:#9d3030;
+    }
+
+    .message.success {
+      display:block;
+      background:#eaf7ef;
+      color:#206c43;
+    }
+
     .hidden { display:none!important; }
-    .topbar,.section-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+
+    .topbar,.section-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
     .topbar { margin-bottom:28px; }
     .topbar p { margin-bottom:0; }
+
     .section-heading { margin:35px 0 15px; }
-    .record { border:1px solid var(--line); border-radius:15px; padding:21px; margin:14px 0; background:white; }
-    .record h3 { font-family:'Fraunces',serif; font-size:21px; margin-bottom:5px; }
-    .record-subtitle { color:var(--purple); font-weight:600; margin-bottom:13px; }
-    .record p { color:var(--muted); font-size:14px; line-height:1.6; margin-bottom:9px; overflow-wrap:anywhere; }
+
+    .record {
+      border:1px solid var(--line);
+      border-radius:15px;
+      padding:21px;
+      margin:14px 0;
+      background:white;
+    }
+
+    .record h3 {
+      font-family:'Fraunces',serif;
+      font-size:21px;
+      margin-bottom:5px;
+    }
+
+    .record-subtitle {
+      color:var(--purple);
+      font-weight:600;
+      margin-bottom:13px;
+    }
+
+    .record p {
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      margin-bottom:9px;
+      overflow-wrap:anywhere;
+    }
+
     .record strong { color:var(--ink); }
-    .status { display:inline-block; border-radius:20px; padding:5px 10px; font-size:12px; font-weight:700; background:#f2edf6; color:var(--purple); margin-bottom:12px; }
-    .status.pending { background:#fff5df; color:var(--yellow); }
-    .status.approved { background:#eaf7ef; color:var(--green); }
-    .status.rejected { background:#fff0f0; color:var(--red); }
-    .actions { display:flex; gap:9px; flex-wrap:wrap; margin-top:17px; padding-top:15px; border-top:1px solid var(--line); }
-    .empty { text-align:center; color:var(--muted); padding:28px 15px; border:1px dashed #dcd4e2; border-radius:13px; background:#fff; }
-    .note { color:var(--muted); font-size:13px; line-height:1.5; }
-    footer { text-align:center; color:var(--muted); font-size:13px; padding:25px 0; border-top:1px solid var(--line); }
+
+    .status {
+      display:inline-block;
+      border-radius:20px;
+      padding:5px 10px;
+      font-size:12px;
+      font-weight:700;
+      background:#f2edf6;
+      color:var(--purple);
+      margin-bottom:12px;
+    }
+
+    .status.pending {
+      background:#fff5df;
+      color:var(--yellow);
+    }
+
+    .status.approved {
+      background:#eaf7ef;
+      color:var(--green);
+    }
+
+    .status.rejected {
+      background:#fff0f0;
+      color:var(--red);
+    }
+
+    .actions {
+      display:flex;
+      gap:9px;
+      flex-wrap:wrap;
+      margin-top:17px;
+      padding-top:15px;
+      border-top:1px solid var(--line);
+    }
+
+    .empty {
+      text-align:center;
+      color:var(--muted);
+      padding:28px 15px;
+      border:1px dashed #dcd4e2;
+      border-radius:13px;
+      background:#fff;
+    }
+
+    .note {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    footer {
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      padding:25px 0;
+      border-top:1px solid var(--line);
+    }
+
     @media(max-width:600px) {
       .panel { padding:19px; }
       .record { padding:17px; }
@@ -81,6 +311,7 @@
 </head>
 
 <body>
+
 <header>
   <div class="container">
     <div class="eyebrow">Espacio privado</div>
@@ -89,43 +320,157 @@
 </header>
 
 <main class="container">
+
   <section id="loginSection" class="login-wrap panel">
     <div class="eyebrow">Administración</div>
     <h1>Bienvenida</h1>
     <p class="subtitle">Ingresá con tu usuario administrador para revisar perfiles y recomendaciones.</p>
+
     <form id="loginForm">
       <div class="field">
         <label for="loginEmail">Correo electrónico</label>
         <input id="loginEmail" type="email" autocomplete="username" required>
       </div>
+
       <div class="field">
         <label for="loginPassword">Contraseña</label>
         <input id="loginPassword" type="password" autocomplete="current-password" required>
       </div>
-      <button id="loginButton" class="btn btn-primary full" type="submit">Ingresar al panel</button>
+
+      <button id="loginButton" class="btn btn-primary full" type="submit">
+        Ingresar al panel
+      </button>
     </form>
+
     <div id="loginMessage" class="message" role="alert"></div>
     <p class="note">Este espacio está protegido por autenticación y permisos de Supabase.</p>
   </section>
 
   <section id="dashboardSection" class="hidden">
+
     <div class="topbar">
       <div>
         <div class="eyebrow">Panel privado</div>
         <h1>Administración</h1>
-        <p class="subtitle">Revisá las solicitudes antes de publicar los perfiles.</p>
+        <p class="subtitle">Gestioná postulaciones, perfiles publicados y recomendaciones.</p>
         <p class="note" id="adminEmail"></p>
       </div>
+
       <button id="logoutButton" class="btn btn-light">Cerrar sesión</button>
     </div>
 
     <div id="dashboardMessage" class="message" role="status"></div>
+
+    <!-- EDITAR PERFILES PUBLICADOS -->
+
+    <div class="section-heading">
+      <div>
+        <h2>Editar perfiles publicados</h2>
+        <p class="subtitle">Actualizá la información cuando recibas una solicitud de una persona.</p>
+      </div>
+
+      <button id="refreshProfilesButton" class="btn btn-light">
+        Actualizar lista
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="field">
+        <label for="editProfileSelect">Seleccionar perfil</label>
+        <select id="editProfileSelect">
+          <option value="">Cargando perfiles...</option>
+        </select>
+      </div>
+
+      <form id="editProfileForm" class="hidden">
+
+        <div class="field">
+          <label for="editFullName">Nombre completo</label>
+          <input id="editFullName" required>
+        </div>
+
+        <div class="field">
+          <label for="editProfession">Profesión</label>
+          <input id="editProfession" required>
+        </div>
+
+        <div class="field">
+          <label for="editSpecialty">Especialidad</label>
+          <input id="editSpecialty">
+        </div>
+
+        <div class="field">
+          <label for="editCity">Ciudad</label>
+          <input id="editCity">
+        </div>
+
+        <div class="field">
+          <label for="editSummary">Presentación profesional</label>
+          <textarea id="editSummary" rows="4"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editExperience">Experiencia laboral</label>
+          <textarea id="editExperience" rows="5"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editEducation">Formación académica</label>
+          <textarea id="editEducation" rows="4"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editSkills">Habilidades</label>
+          <textarea id="editSkills" rows="3" placeholder="Separá cada habilidad con una coma"></textarea>
+          <p class="note">Ejemplo: Atención al cliente, liderazgo, Excel, comunicación.</p>
+        </div>
+
+        <div class="field">
+          <label for="editLinkedin">Enlace de LinkedIn</label>
+          <input id="editLinkedin" type="url" placeholder="https://www.linkedin.com/in/...">
+        </div>
+
+        <div class="field">
+          <label for="editPublicEmail">Correo electrónico público</label>
+          <input id="editPublicEmail" type="email" placeholder="Dejar vacío si no está autorizado">
+        </div>
+
+        <div class="field">
+          <label for="editPublicPhone">Teléfono público</label>
+          <input id="editPublicPhone" type="tel" placeholder="Dejar vacío si no está autorizado">
+        </div>
+
+        <p class="note">
+          Importante: solo cargá un correo o teléfono si la persona autorizó expresamente que esos datos sean visibles públicamente. Si no lo autorizó, dejá el campo vacío.
+        </p>
+
+        <div class="actions">
+          <button id="saveProfileButton" class="btn btn-primary" type="submit">
+            Guardar cambios
+          </button>
+
+          <button id="cancelEditButton" class="btn btn-light" type="button">
+            Cancelar edición
+          </button>
+        </div>
+
+      </form>
+
+      <div id="editProfileMessage" class="message" role="status"></div>
+
+      <div id="editProfileEmpty" class="empty">
+        Seleccioná un perfil para comenzar a editarlo.
+      </div>
+    </div>
+
+    <!-- POSTULACIONES -->
 
     <div class="section-heading">
       <div>
         <h2>Postulaciones</h2>
         <p class="subtitle">Perfiles enviados para revisión.</p>
       </div>
+
       <button id="refreshButton" class="btn btn-light">Actualizar</button>
     </div>
 
@@ -140,20 +485,33 @@
       </select>
     </div>
 
-    <div id="applicationsList"><div class="empty">Cargando postulaciones...</div></div>
+    <div id="applicationsList">
+      <div class="empty">Cargando postulaciones...</div>
+    </div>
+
+    <!-- RECOMENDACIONES -->
 
     <div class="section-heading">
       <div>
         <h2>Recomendaciones</h2>
         <p class="subtitle">Recomendaciones recibidas, pendientes de aprobación.</p>
       </div>
-      <button id="refreshRecommendationsButton" class="btn btn-light">Actualizar</button>
+
+      <button id="refreshRecommendationsButton" class="btn btn-light">
+        Actualizar
+      </button>
     </div>
-    <div id="recommendationsList"><div class="empty">Cargando recomendaciones...</div></div>
+
+    <div id="recommendationsList">
+      <div class="empty">Cargando recomendaciones...</div>
+    </div>
+
   </section>
 </main>
 
-<footer>Conexión Profesional · Una red de confianza. Mucho talento para compartir.</footer>
+<footer>
+  Conexión Profesional · Una red de confianza. Mucho talento para compartir.
+</footer>
 
 <script>
   const SUPABASE_URL = "https://abgamnxdjlyemuxcqvqp.supabase.co";
@@ -173,7 +531,11 @@
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
     })[character]);
   }
 
@@ -189,15 +551,19 @@
 
   function formatDate(value) {
     if (!value) return "Sin fecha";
+
     return new Date(value).toLocaleString("es-AR", {
-      dateStyle:"medium", timeStyle:"short"
+      dateStyle:"medium",
+      timeStyle:"short"
     });
   }
 
   function statusText(status) {
     return ({
-      pending:"Pendiente", approved:"Aprobada",
-      rejected:"Rechazada", changes_requested:"Cambios solicitados"
+      pending:"Pendiente",
+      approved:"Aprobada",
+      rejected:"Rechazada",
+      changes_requested:"Cambios solicitados"
     })[status] || status;
   }
 
@@ -209,6 +575,7 @@
   function showDashboard(user) {
     loginSection.classList.add("hidden");
     dashboardSection.classList.remove("hidden");
+
     document.getElementById("adminEmail").textContent =
       "Sesión iniciada: " + (user.email || "");
   }
@@ -240,8 +607,11 @@
     return true;
   }
 
+  // INGRESO DE ADMINISTRADORA
+
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
+
     clearMessage(loginMessage);
     loginButton.disabled = true;
     loginButton.textContent = "Ingresando...";
@@ -262,6 +632,7 @@
     if (await verifyAdmin()) {
       clearMessage(loginMessage);
       await loadApplications();
+      await loadEditableProfiles();
       await loadRecommendations();
     }
   });
@@ -272,14 +643,243 @@
     clearMessage(loginMessage);
   });
 
-  // Copia una foto autorizada desde el bucket privado al bucket público.
+  // EDITOR DE PERFILES PUBLICADOS
+
+  const editProfileSelect = document.getElementById("editProfileSelect");
+  const editProfileForm = document.getElementById("editProfileForm");
+  const editProfileMessage = document.getElementById("editProfileMessage");
+  const editProfileEmpty = document.getElementById("editProfileEmpty");
+  const saveProfileButton = document.getElementById("saveProfileButton");
+
+  let editableProfiles = [];
+
+  function setEditField(id, value) {
+    document.getElementById(id).value = value ?? "";
+  }
+
+  function fillProfileEditor(profile) {
+    if (!profile) {
+      editProfileForm.classList.add("hidden");
+      editProfileEmpty.classList.remove("hidden");
+      editProfileEmpty.textContent =
+        "Seleccioná un perfil para comenzar a editarlo.";
+      clearMessage(editProfileMessage);
+      return;
+    }
+
+    setEditField("editFullName", profile.full_name);
+    setEditField("editProfession", profile.profession);
+    setEditField("editSpecialty", profile.specialty);
+    setEditField("editCity", profile.city);
+    setEditField("editSummary", profile.summary);
+    setEditField("editExperience", profile.experience);
+    setEditField("editEducation", profile.education);
+
+    setEditField(
+      "editSkills",
+      Array.isArray(profile.skills)
+        ? profile.skills.join(", ")
+        : (profile.skills || "")
+    );
+
+    setEditField("editLinkedin", profile.linkedin_url);
+    setEditField("editPublicEmail", profile.public_email);
+    setEditField("editPublicPhone", profile.public_phone);
+
+    editProfileEmpty.classList.add("hidden");
+    editProfileForm.classList.remove("hidden");
+    clearMessage(editProfileMessage);
+  }
+
+  async function loadEditableProfiles(selectedId = "") {
+    editProfileSelect.innerHTML =
+      '<option value="">Cargando perfiles...</option>';
+
+    const {data,error} = await db.from("public_profiles")
+      .select("id,full_name,profession,specialty,city,summary,experience,education,skills,linkedin_url,public_email,public_phone")
+      .eq("published",true)
+      .order("full_name",{ascending:true});
+
+    if (error) {
+      editProfileSelect.innerHTML =
+        '<option value="">No se pudieron cargar los perfiles</option>';
+
+      showMessage(
+        editProfileMessage,
+        "Error al cargar los perfiles: " + error.message
+      );
+      return;
+    }
+
+    editableProfiles = data || [];
+
+    if (!editableProfiles.length) {
+      editProfileSelect.innerHTML =
+        '<option value="">No hay perfiles publicados</option>';
+
+      fillProfileEditor(null);
+      editProfileEmpty.textContent =
+        "Todavía no hay perfiles publicados para editar.";
+      return;
+    }
+
+    editProfileSelect.innerHTML =
+      '<option value="">Seleccioná una persona...</option>' +
+      editableProfiles.map(profile => `
+        <option value="${escapeHTML(profile.id)}">
+          ${escapeHTML(profile.full_name)} · ${escapeHTML(profile.profession || "Sin profesión")}
+        </option>
+      `).join("");
+
+    if (selectedId && editableProfiles.some(profile => profile.id === selectedId)) {
+      editProfileSelect.value = selectedId;
+
+      const selectedProfile = editableProfiles.find(
+        profile => profile.id === selectedId
+      );
+
+      fillProfileEditor(selectedProfile);
+    } else {
+      editProfileSelect.value = "";
+      fillProfileEditor(null);
+    }
+  }
+
+  editProfileSelect.addEventListener("change", () => {
+    const profile = editableProfiles.find(
+      item => item.id === editProfileSelect.value
+    );
+
+    fillProfileEditor(profile || null);
+  });
+
+  document.getElementById("cancelEditButton").addEventListener("click", () => {
+    editProfileSelect.value = "";
+    fillProfileEditor(null);
+  });
+
+  editProfileForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const selectedId = editProfileSelect.value;
+
+    if (!selectedId) {
+      showMessage(editProfileMessage, "Primero seleccioná un perfil.");
+      return;
+    }
+
+    const selectedProfile = editableProfiles.find(
+      item => item.id === selectedId
+    );
+
+    if (!selectedProfile) {
+      showMessage(editProfileMessage, "No se encontró el perfil seleccionado.");
+      return;
+    }
+
+    const skills = document.getElementById("editSkills").value
+      .split(",")
+      .map(item => item.trim())
+      .filter(Boolean);
+
+    const updatedProfile = {
+      full_name:document.getElementById("editFullName").value.trim(),
+      profession:document.getElementById("editProfession").value.trim(),
+      specialty:document.getElementById("editSpecialty").value.trim() || null,
+      city:document.getElementById("editCity").value.trim() || null,
+      summary:document.getElementById("editSummary").value.trim() || null,
+      experience:document.getElementById("editExperience").value.trim() || null,
+      education:document.getElementById("editEducation").value.trim() || null,
+      skills:skills,
+      linkedin_url:document.getElementById("editLinkedin").value.trim() || null,
+      public_email:document.getElementById("editPublicEmail").value.trim() || null,
+      public_phone:document.getElementById("editPublicPhone").value.trim() || null
+    };
+
+    if (!updatedProfile.full_name || !updatedProfile.profession) {
+      showMessage(
+        editProfileMessage,
+        "El nombre y la profesión son obligatorios."
+      );
+      return;
+    }
+
+    if (
+      updatedProfile.linkedin_url &&
+      !/^https?:\/\/.+/i.test(updatedProfile.linkedin_url)
+    ) {
+      showMessage(
+        editProfileMessage,
+        "El enlace de LinkedIn debe comenzar con https:// o http://."
+      );
+      return;
+    }
+
+    if (!confirm(
+      "¿Confirmás que querés guardar los cambios de este perfil publicado?"
+    )) {
+      return;
+    }
+
+    saveProfileButton.disabled = true;
+    saveProfileButton.textContent = "Guardando...";
+
+    try {
+      const {data,error} = await db.from("public_profiles")
+        .update(updatedProfile)
+        .eq("id",selectedId)
+        .select("id")
+        .single();
+
+      if (error || !data) {
+        throw error || new Error("No se confirmó la actualización.");
+      }
+
+      await loadEditableProfiles(selectedId);
+
+      showMessage(
+        editProfileMessage,
+        "¡Cambios guardados correctamente! El perfil público ya tiene la información actualizada.",
+        "success"
+      );
+
+      showMessage(
+        dashboardMessage,
+        "Se actualizó el perfil de " + updatedProfile.full_name + ".",
+        "success"
+      );
+
+    } catch (error) {
+      showMessage(
+        editProfileMessage,
+        "No se pudieron guardar los cambios: " + error.message
+      );
+    } finally {
+      saveProfileButton.disabled = false;
+      saveProfileButton.textContent = "Guardar cambios";
+    }
+  });
+
+  document.getElementById("refreshProfilesButton").addEventListener("click", async () => {
+    await loadEditableProfiles();
+    showMessage(
+      dashboardMessage,
+      "Lista de perfiles publicados actualizada.",
+      "success"
+    );
+  });
+
+  // PUBLICAR FOTOGRAFÍA AUTORIZADA
+
   async function publishProfilePhoto(application) {
     if (!application.photo_consent) {
       return null;
     }
 
     if (!application.photo_path) {
-      throw new Error("La persona autorizó la fotografía, pero no hay una foto cargada.");
+      throw new Error(
+        "La persona autorizó la fotografía, pero no hay una foto cargada."
+      );
     }
 
     const {data:signedData,error:signedError} = await db.storage
@@ -287,17 +887,24 @@
       .createSignedUrl(application.photo_path, 300);
 
     if (signedError || !signedData?.signedUrl) {
-      throw new Error("No se pudo acceder a la fotografía privada: " + (signedError?.message || ""));
+      throw new Error(
+        "No se pudo acceder a la fotografía privada: " +
+        (signedError?.message || "")
+      );
     }
 
     const response = await fetch(signedData.signedUrl);
+
     if (!response.ok) {
       throw new Error("No se pudo descargar la fotografía privada.");
     }
 
     const blob = await response.blob();
+
     const extension = (application.photo_path.split(".").pop() || "jpg")
-      .split("?")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      .split("?")[0]
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "") || "jpg";
 
     const destination = `profiles/${application.id}/photo.${extension}`;
 
@@ -309,7 +916,9 @@
       });
 
     if (uploadError) {
-      throw new Error("No se pudo publicar la fotografía: " + uploadError.message);
+      throw new Error(
+        "No se pudo publicar la fotografía: " + uploadError.message
+      );
     }
 
     const {data:publicData} = db.storage
@@ -319,32 +928,48 @@
     return publicData.publicUrl;
   }
 
-  async function loadApplications() {
-    applicationsList.innerHTML = '<div class="empty">Cargando postulaciones...</div>';
+  // POSTULACIONES
 
-    let query = db.from("applications").select("*").order("created_at", {ascending:false});
-    if (statusFilter.value !== "all") query = query.eq("status", statusFilter.value);
+  async function loadApplications() {
+    applicationsList.innerHTML =
+      '<div class="empty">Cargando postulaciones...</div>';
+
+    let query = db.from("applications")
+      .select("*")
+      .order("created_at", {ascending:false});
+
+    if (statusFilter.value !== "all") {
+      query = query.eq("status", statusFilter.value);
+    }
 
     const {data,error} = await query;
 
     if (error) {
-      applicationsList.innerHTML = '<div class="empty">No se pudieron cargar las postulaciones. ' + escapeHTML(error.message) + '</div>';
+      applicationsList.innerHTML =
+        '<div class="empty">No se pudieron cargar las postulaciones. ' +
+        escapeHTML(error.message) + '</div>';
       return;
     }
 
     if (!data?.length) {
-      applicationsList.innerHTML = '<div class="empty">No hay postulaciones en esta categoría.</div>';
+      applicationsList.innerHTML =
+        '<div class="empty">No hay postulaciones en esta categoría.</div>';
       return;
     }
 
     applicationsList.innerHTML = data.map(application => `
       <article class="record">
-        <span class="status ${escapeHTML(application.status)}">${escapeHTML(statusText(application.status))}</span>
+        <span class="status ${escapeHTML(application.status)}">
+          ${escapeHTML(statusText(application.status))}
+        </span>
+
         <h3>${escapeHTML(application.full_name)}</h3>
+
         <div class="record-subtitle">
           ${escapeHTML(application.profession || "Profesión no indicada")}
           ${application.specialty ? " · " + escapeHTML(application.specialty) : ""}
         </div>
+
         <p><strong>Fecha de envío:</strong> ${escapeHTML(formatDate(application.created_at))}</p>
         <p><strong>Correo privado:</strong> ${escapeHTML(application.email)}</p>
         <p><strong>Teléfono privado:</strong> ${escapeHTML(application.phone || "No informado")}</p>
@@ -352,19 +977,75 @@
         <p><strong>Presentación:</strong><br>${escapeHTML(application.summary || "Sin presentación")}</p>
         <p><strong>Experiencia:</strong><br>${escapeHTML(application.experience || "No informada")}</p>
         <p><strong>Educación:</strong><br>${escapeHTML(application.education || "No informada")}</p>
-        <p><strong>Habilidades:</strong><br>${escapeHTML(Array.isArray(application.skills) ? application.skills.join(", ") : application.skills || "No informadas")}</p>
-        <p><strong>LinkedIn:</strong> ${application.linkedin_url ? escapeHTML(application.linkedin_url) : "No informado"}</p>
-        <p><strong>Autorizó publicación del perfil:</strong> ${application.publication_consent ? "Sí" : "No"}</p>
-        <p><strong>Autoriza mostrar su fotografía:</strong> ${application.photo_consent ? "Sí" : "No"}</p>
-        <p><strong>Autoriza mostrar correo:</strong> ${application.public_email ? "Sí" : "No"}</p>
-        <p><strong>Autoriza mostrar teléfono:</strong> ${application.public_phone ? "Sí" : "No"}</p>
+
+        <p><strong>Habilidades:</strong><br>
+          ${escapeHTML(
+            Array.isArray(application.skills)
+              ? application.skills.join(", ")
+              : application.skills || "No informadas"
+          )}
+        </p>
+
+        <p><strong>LinkedIn:</strong>
+          ${application.linkedin_url
+            ? escapeHTML(application.linkedin_url)
+            : "No informado"}
+        </p>
+
+        <p><strong>Autorizó publicación del perfil:</strong>
+          ${application.publication_consent ? "Sí" : "No"}
+        </p>
+
+        <p><strong>Autoriza mostrar su fotografía:</strong>
+          ${application.photo_consent ? "Sí" : "No"}
+        </p>
+
+        <p><strong>Autoriza mostrar correo:</strong>
+          ${application.public_email ? "Sí" : "No"}
+        </p>
+
+        <p><strong>Autoriza mostrar teléfono:</strong>
+          ${application.public_phone ? "Sí" : "No"}
+        </p>
+
         <div class="actions">
-          ${application.photo_path ? `<button class="btn btn-light btn-small" data-file="photo" data-id="${escapeHTML(application.id)}">Ver fotografía</button>` : ""}
-          ${application.cv_path ? `<button class="btn btn-light btn-small" data-file="cv" data-id="${escapeHTML(application.id)}">Ver CV</button>` : ""}
-          ${application.status === "approved" && application.photo_consent && application.photo_path ? `<button class="btn btn-orange btn-small" data-action="publish-photo" data-id="${escapeHTML(application.id)}">Publicar fotografía autorizada</button>` : ""}
-          ${application.status !== "approved" ? `<button class="btn btn-success btn-small" data-action="approve" data-id="${escapeHTML(application.id)}">Aprobar perfil</button>` : ""}
-          ${application.status !== "changes_requested" ? `<button class="btn btn-light btn-small" data-action="changes" data-id="${escapeHTML(application.id)}">Solicitar cambios</button>` : ""}
-          ${application.status !== "rejected" ? `<button class="btn btn-danger btn-small" data-action="reject" data-id="${escapeHTML(application.id)}">Rechazar</button>` : ""}
+          ${application.photo_path ? `
+            <button class="btn btn-light btn-small"
+              data-file="photo" data-id="${escapeHTML(application.id)}">
+              Ver fotografía
+            </button>` : ""}
+
+          ${application.cv_path ? `
+            <button class="btn btn-light btn-small"
+              data-file="cv" data-id="${escapeHTML(application.id)}">
+              Ver CV
+            </button>` : ""}
+
+          ${application.status === "approved" &&
+            application.photo_consent &&
+            application.photo_path ? `
+            <button class="btn btn-orange btn-small"
+              data-action="publish-photo" data-id="${escapeHTML(application.id)}">
+              Publicar fotografía autorizada
+            </button>` : ""}
+
+          ${application.status !== "approved" ? `
+            <button class="btn btn-success btn-small"
+              data-action="approve" data-id="${escapeHTML(application.id)}">
+              Aprobar perfil
+            </button>` : ""}
+
+          ${application.status !== "changes_requested" ? `
+            <button class="btn btn-light btn-small"
+              data-action="changes" data-id="${escapeHTML(application.id)}">
+              Solicitar cambios
+            </button>` : ""}
+
+          ${application.status !== "rejected" ? `
+            <button class="btn btn-danger btn-small"
+              data-action="reject" data-id="${escapeHTML(application.id)}">
+              Rechazar
+            </button>` : ""}
         </div>
       </article>
     `).join("");
@@ -372,21 +1053,27 @@
 
   async function openPrivateFile(applicationId, fileType) {
     const {data:application,error} = await db.from("applications")
-      .select("photo_path,cv_path").eq("id",applicationId).single();
+      .select("photo_path,cv_path")
+      .eq("id",applicationId)
+      .single();
 
     if (error || !application) {
       showMessage(dashboardMessage,"No se pudo encontrar la postulación.");
       return;
     }
 
-    const path = fileType === "photo" ? application.photo_path : application.cv_path;
+    const path = fileType === "photo"
+      ? application.photo_path
+      : application.cv_path;
+
     if (!path) {
       showMessage(dashboardMessage,"Esta postulación no tiene ese archivo.");
       return;
     }
 
     const {data,error:fileError} = await db.storage
-      .from("postulaciones").createSignedUrl(path,300);
+      .from("postulaciones")
+      .createSignedUrl(path,300);
 
     if (fileError || !data?.signedUrl) {
       showMessage(dashboardMessage,"No se pudo generar el acceso al archivo.");
@@ -399,23 +1086,37 @@
 
   async function publishExistingPhoto(id) {
     const {data:application,error} = await db.from("applications")
-      .select("*").eq("id",id).single();
+      .select("*")
+      .eq("id",id)
+      .single();
 
     if (error || !application) {
       showMessage(dashboardMessage,"No se pudo recuperar la postulación.");
       return;
     }
 
-    if (application.status !== "approved" || !application.photo_consent || !application.photo_path) {
-      showMessage(dashboardMessage,"La fotografía no cumple las condiciones para publicarse.");
+    if (
+      application.status !== "approved" ||
+      !application.photo_consent ||
+      !application.photo_path
+    ) {
+      showMessage(
+        dashboardMessage,
+        "La fotografía no cumple las condiciones para publicarse."
+      );
       return;
     }
 
-    if (!confirm("¿Confirmás que querés publicar la fotografía autorizada de este perfil?")) return;
+    if (!confirm(
+      "¿Confirmás que querés publicar la fotografía autorizada de este perfil?"
+    )) return;
 
     try {
       const publicUrl = await publishProfilePhoto(application);
-      if (!publicUrl) throw new Error("No se obtuvo la dirección pública de la fotografía.");
+
+      if (!publicUrl) {
+        throw new Error("No se obtuvo la dirección pública de la fotografía.");
+      }
 
       const {error:updateError} = await db.from("public_profiles")
         .update({
@@ -426,34 +1127,58 @@
 
       if (updateError) throw updateError;
 
-      showMessage(dashboardMessage,"¡La fotografía autorizada ya está publicada!", "success");
+      showMessage(
+        dashboardMessage,
+        "¡La fotografía autorizada ya está publicada!",
+        "success"
+      );
+
       await loadApplications();
+
     } catch (error) {
-      showMessage(dashboardMessage,"No se pudo publicar la fotografía: " + error.message);
+      showMessage(
+        dashboardMessage,
+        "No se pudo publicar la fotografía: " + error.message
+      );
     }
   }
 
   async function updateApplicationStatus(id,status) {
     const messages = {
-      changes_requested:"¿Querés marcar esta postulación como pendiente de cambios?",
-      rejected:"¿Confirmás que querés rechazar esta postulación?"
+      changes_requested:
+        "¿Querés marcar esta postulación como pendiente de cambios?",
+      rejected:
+        "¿Confirmás que querés rechazar esta postulación?"
     };
 
     if (messages[status] && !confirm(messages[status])) return;
 
-    const {error} = await db.from("applications").update({status}).eq("id",id);
+    const {error} = await db.from("applications")
+      .update({status})
+      .eq("id",id);
+
     if (error) {
-      showMessage(dashboardMessage,"No se pudo actualizar la postulación: " + error.message);
+      showMessage(
+        dashboardMessage,
+        "No se pudo actualizar la postulación: " + error.message
+      );
       return;
     }
 
-    showMessage(dashboardMessage,"El estado de la postulación fue actualizado.","success");
+    showMessage(
+      dashboardMessage,
+      "El estado de la postulación fue actualizado.",
+      "success"
+    );
+
     await loadApplications();
   }
 
   async function approveApplication(id) {
     const {data:application,error:readError} = await db.from("applications")
-      .select("*").eq("id",id).single();
+      .select("*")
+      .eq("id",id)
+      .single();
 
     if (readError || !application) {
       showMessage(dashboardMessage,"No se pudo recuperar la postulación.");
@@ -461,11 +1186,16 @@
     }
 
     if (!application.publication_consent) {
-      showMessage(dashboardMessage,"No se puede publicar este perfil porque no tiene autorización de publicación.");
+      showMessage(
+        dashboardMessage,
+        "No se puede publicar este perfil porque no tiene autorización de publicación."
+      );
       return;
     }
 
-    if (!confirm("¿Confirmás la aprobación y publicación de este perfil?")) return;
+    if (!confirm(
+      "¿Confirmás la aprobación y publicación de este perfil?"
+    )) return;
 
     try {
       let publicPhotoUrl = null;
@@ -494,23 +1224,33 @@
       };
 
       const {data:existingProfile,error:checkError} = await db.from("public_profiles")
-        .select("id").eq("application_id",application.id).maybeSingle();
+        .select("id")
+        .eq("application_id",application.id)
+        .maybeSingle();
 
       if (checkError) throw checkError;
 
       let profileError;
+
       if (existingProfile) {
-        const result = await db.from("public_profiles").update(profile).eq("id",existingProfile.id);
+        const result = await db.from("public_profiles")
+          .update(profile)
+          .eq("id",existingProfile.id);
+
         profileError = result.error;
+
       } else {
-        const result = await db.from("public_profiles").insert(profile);
+        const result = await db.from("public_profiles")
+          .insert(profile);
+
         profileError = result.error;
       }
 
       if (profileError) throw profileError;
 
       const {error:statusError} = await db.from("applications")
-        .update({status:"approved"}).eq("id",application.id);
+        .update({status:"approved"})
+        .eq("id",application.id);
 
       if (statusError) throw statusError;
 
@@ -521,14 +1261,21 @@
           : "¡Perfil aprobado y publicado! La fotografía permanece privada.",
         "success"
       );
+
       await loadApplications();
+      await loadEditableProfiles();
+
     } catch (error) {
-      showMessage(dashboardMessage,"No se pudo completar la aprobación: " + error.message);
+      showMessage(
+        dashboardMessage,
+        "No se pudo completar la aprobación: " + error.message
+      );
     }
   }
 
   applicationsList.addEventListener("click",async event => {
     const button = event.target.closest("button");
+
     if (!button) return;
 
     const id = button.dataset.id;
@@ -538,12 +1285,16 @@
 
     if (button.dataset.file) {
       await openPrivateFile(id,button.dataset.file);
+
     } else if (button.dataset.action === "approve") {
       await approveApplication(id);
+
     } else if (button.dataset.action === "publish-photo") {
       await publishExistingPhoto(id);
+
     } else if (button.dataset.action === "changes") {
       await updateApplicationStatus(id,"changes_requested");
+
     } else if (button.dataset.action === "reject") {
       await updateApplicationStatus(id,"rejected");
     }
@@ -551,59 +1302,107 @@
     button.disabled = false;
   });
 
+  // RECOMENDACIONES
+
   async function loadRecommendations() {
-    recommendationsList.innerHTML = '<div class="empty">Cargando recomendaciones...</div>';
+    recommendationsList.innerHTML =
+      '<div class="empty">Cargando recomendaciones...</div>';
 
     const {data:recommendations,error} = await db.from("recommendations")
-      .select("*").eq("status","pending").order("created_at",{ascending:false});
+      .select("*")
+      .eq("status","pending")
+      .order("created_at",{ascending:false});
 
     if (error) {
-      recommendationsList.innerHTML = '<div class="empty">No se pudieron cargar las recomendaciones. ' + escapeHTML(error.message) + '</div>';
+      recommendationsList.innerHTML =
+        '<div class="empty">No se pudieron cargar las recomendaciones. ' +
+        escapeHTML(error.message) + '</div>';
       return;
     }
 
     if (!recommendations?.length) {
-      recommendationsList.innerHTML = '<div class="empty">No hay recomendaciones pendientes.</div>';
+      recommendationsList.innerHTML =
+        '<div class="empty">No hay recomendaciones pendientes.</div>';
       return;
     }
 
-    const profileIds = [...new Set(recommendations.map(item => item.profile_id))];
+    const profileIds = [
+      ...new Set(recommendations.map(item => item.profile_id))
+    ];
+
     const {data:profiles,error:profilesError} = await db.from("public_profiles")
-      .select("id,full_name,profession").in("id",profileIds);
+      .select("id,full_name,profession")
+      .in("id",profileIds);
 
     if (profilesError) {
-      recommendationsList.innerHTML = '<div class="empty">No se pudieron recuperar los perfiles relacionados.</div>';
+      recommendationsList.innerHTML =
+        '<div class="empty">No se pudieron recuperar los perfiles relacionados.</div>';
       return;
     }
 
-    const profileMap = Object.fromEntries((profiles || []).map(profile => [profile.id,profile]));
+    const profileMap = Object.fromEntries(
+      (profiles || []).map(profile => [profile.id,profile])
+    );
 
     recommendationsList.innerHTML = recommendations.map(item => {
       const profile = profileMap[item.profile_id];
+
       return `
         <article class="record">
           <span class="status pending">Pendiente</span>
+
           <h3>${escapeHTML(item.recommender_name)}</h3>
-          <p><strong>Persona recomendada:</strong> ${escapeHTML(profile?.full_name || "Perfil no encontrado")}</p>
-          <p><strong>Profesión:</strong> ${escapeHTML(profile?.profession || "No informada")}</p>
-          <p><strong>Relación profesional:</strong> ${escapeHTML(item.relationship || "No informada")}</p>
-          <p><strong>Recomendación:</strong><br>${escapeHTML(item.comment)}</p>
-          <p><strong>Autorizó publicar su nombre y comentario:</strong> ${item.publication_consent ? "Sí" : "No"}</p>
-          <p><strong>Fecha:</strong> ${escapeHTML(formatDate(item.created_at))}</p>
+
+          <p><strong>Persona recomendada:</strong>
+            ${escapeHTML(profile?.full_name || "Perfil no encontrado")}
+          </p>
+
+          <p><strong>Profesión:</strong>
+            ${escapeHTML(profile?.profession || "No informada")}
+          </p>
+
+          <p><strong>Relación profesional:</strong>
+            ${escapeHTML(item.relationship || "No informada")}
+          </p>
+
+          <p><strong>Recomendación:</strong><br>
+            ${escapeHTML(item.comment)}
+          </p>
+
+          <p><strong>Autorizó publicar su nombre y comentario:</strong>
+            ${item.publication_consent ? "Sí" : "No"}
+          </p>
+
+          <p><strong>Fecha:</strong>
+            ${escapeHTML(formatDate(item.created_at))}
+          </p>
+
           <div class="actions">
-            <button class="btn btn-success btn-small" data-rec-action="approve" data-id="${escapeHTML(item.id)}">Aprobar recomendación</button>
-            <button class="btn btn-danger btn-small" data-rec-action="reject" data-id="${escapeHTML(item.id)}">Rechazar</button>
+            <button class="btn btn-success btn-small"
+              data-rec-action="approve"
+              data-id="${escapeHTML(item.id)}">
+              Aprobar recomendación
+            </button>
+
+            <button class="btn btn-danger btn-small"
+              data-rec-action="reject"
+              data-id="${escapeHTML(item.id)}">
+              Rechazar
+            </button>
           </div>
         </article>
       `;
     }).join("");
   }
+
   recommendationsList.addEventListener("click", async event => {
     const button = event.target.closest("button");
+
     if (!button) return;
 
     const id = button.dataset.id;
     const action = button.dataset.recAction;
+
     if (!id || !action) return;
 
     if (
@@ -613,27 +1412,29 @@
 
     button.disabled = true;
 
-    const { error } = await db.from("recommendations")
+    const {error} = await db.from("recommendations")
       .update({
         status: action === "approve" ? "approved" : "rejected"
       })
-      .eq("id", id);
+      .eq("id",id);
 
     if (error) {
       button.disabled = false;
+
       showMessage(
         dashboardMessage,
         "No se pudo actualizar la recomendación: " + error.message
       );
+
       return;
     }
 
     if (action === "approve") {
-      const { error: emailError } = await db.functions.invoke(
+      const {error:emailError} = await db.functions.invoke(
         "hyper-handler",
         {
           body: {
-            recommendation_id: id
+            recommendation_id:id
           }
         }
       );
@@ -644,6 +1445,7 @@
           "La recomendación fue aprobada, pero no se pudo enviar el correo: " +
           emailError.message
         );
+
       } else {
         showMessage(
           dashboardMessage,
@@ -651,6 +1453,7 @@
           "success"
         );
       }
+
     } else {
       showMessage(
         dashboardMessage,
@@ -663,27 +1466,42 @@
     await loadRecommendations();
   });
 
+  // BOTONES DE ACTUALIZACIÓN
 
   statusFilter.addEventListener("change",loadApplications);
 
   document.getElementById("refreshButton").addEventListener("click",async () => {
     await loadApplications();
-    showMessage(dashboardMessage,"Postulaciones actualizadas.","success");
+
+    showMessage(
+      dashboardMessage,
+      "Postulaciones actualizadas.",
+      "success"
+    );
   });
 
   document.getElementById("refreshRecommendationsButton").addEventListener("click",async () => {
     await loadRecommendations();
-    showMessage(dashboardMessage,"Recomendaciones actualizadas.","success");
+
+    showMessage(
+      dashboardMessage,
+      "Recomendaciones actualizadas.",
+      "success"
+    );
   });
+
+  // INICIO DEL PANEL
 
   async function start() {
     if (await verifyAdmin()) {
       await loadApplications();
+      await loadEditableProfiles();
       await loadRecommendations();
     }
   }
 
   start();
 </script>
+
 </body>
 </html>

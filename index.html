@@ -7,14 +7,16 @@
   <meta name="description" content="Conexión Profesional: una red de confianza que conecta talentos, experiencias y oportunidades profesionales.">
   <meta name="theme-color" content="#ffffff">
   <title>Conexión Profesional</title>
-<!-- Google Analytics 4 - Conexión Profesional -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3WFYGYKQHX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3WFYGYKQHX');
-</script>
+
+  <!-- Google Analytics 4 - Conexión Profesional -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3WFYGYKQHX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3WFYGYKQHX');
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -247,6 +249,51 @@
       margin-top: 12px;
       color: var(--accent-deep);
       font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Aviso de nuevos perfiles en camino */
+    .growth-banner {
+      margin-top: 28px;
+      padding: 30px 24px;
+      text-align: center;
+      border-radius: 22px;
+      background:
+        linear-gradient(120deg, rgba(113,53,165,.10), rgba(244,119,33,.12)),
+        #ffffff;
+      border: 1px solid rgba(113,53,165,.18);
+      box-shadow: var(--shadow);
+    }
+
+    .growth-banner .growth-eyebrow {
+      margin: 0 0 7px;
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .growth-banner h3 {
+      margin: 0 0 10px;
+      color: var(--purple);
+      font-family: var(--serif);
+      font-size: clamp(27px, 4vw, 38px);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .growth-banner p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .growth-banner .growth-highlight {
+      display: block;
+      margin-top: 13px;
+      color: var(--accent-deep);
       font-weight: 600;
     }
 
@@ -522,6 +569,7 @@
       .primary { width: 100%; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
+      .growth-banner { padding: 25px 18px; }
     }
   </style>
 </head>
@@ -571,6 +619,18 @@
           <strong>Cargando perfiles</strong>
           Estamos buscando los perfiles publicados.
         </div>
+      </div>
+
+      <!-- NUEVO AVISO: LA RED SIGUE CRECIENDO -->
+      <div class="growth-banner">
+        <p class="growth-eyebrow">Conexión Profesional sigue creciendo</p>
+        <h3>¡Más perfiles en camino!</h3>
+        <p>
+          Estos son solo los primeros talentos de la red.
+          Estamos trabajando para sumar nuevas personas,
+          trayectorias y especialidades.
+          <span class="growth-highlight">Esto recién empieza. 🧡💜</span>
+        </p>
       </div>
     </section>
 

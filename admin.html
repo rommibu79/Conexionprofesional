@@ -495,6 +495,19 @@
             Seleccioná un perfil para consultar su fotografía.
           </p>
 
+          <div id="photoConsentArea" class="hidden">
+            <p class="photo-help">
+              Si la persona no había autorizado la publicación de su foto, primero recibí su autorización expresa por correo y luego registrala aquí. Esta autorización es independiente del correo y teléfono públicos.
+            </p>
+            <button
+              id="registerPhotoConsentButton"
+              class="btn btn-orange"
+              type="button"
+            >
+              Registrar autorización para publicar fotografía
+            </button>
+          </div>
+
           <div id="photoUploadArea" class="hidden">
             <div class="field">
               <label for="newProfilePhoto">Elegir nueva fotografía</label>
@@ -526,7 +539,7 @@
         </div>
 
         <p class="note">
-          Importante: solo cargá un correo o teléfono si la persona autorizó expresamente que esos datos sean visibles públicamente. Si no lo autorizó, dejá el campo vacío.
+          Importante: este aviso se refiere únicamente al correo y teléfono públicos. La autorización para publicar una fotografía se registra por separado en el apartado “Fotografía del perfil”.
         </p>
 
         <div class="actions">
@@ -748,6 +761,8 @@
   const newProfilePhoto = document.getElementById("newProfilePhoto");
   const newProfilePhotoPreview = document.getElementById("newProfilePhotoPreview");
   const photoEditorStatus = document.getElementById("photoEditorStatus");
+  const photoConsentArea = document.getElementById("photoConsentArea");
+  const registerPhotoConsentButton = document.getElementById("registerPhotoConsentButton");
   const photoUploadArea = document.getElementById("photoUploadArea");
   const replacePhotoButton = document.getElementById("replacePhotoButton");
 
@@ -769,6 +784,7 @@
     currentProfilePhoto.removeAttribute("src");
     currentProfilePhoto.classList.add("hidden");
 
+    photoConsentArea.classList.add("hidden");
     photoUploadArea.classList.add("hidden");
 
     photoEditorStatus.textContent =
@@ -782,7 +798,8 @@
 
     if (!profile.photo_consent) {
       photoEditorStatus.textContent =
-        "Este perfil no tiene autorización para publicar fotografías. No es posible cargar una imagen pública.";
+        "Este perfil todavía no tiene autorización registrada para publicar fotografías. Primero recibí el consentimiento expreso de la persona.";
+      photoConsentArea.classList.remove("hidden");
       return;
     }
 
@@ -799,6 +816,55 @@
         "Este perfil tiene autorización fotográfica, pero todavía no tiene una imagen pública.";
     }
   }
+
+  registerPhotoConsentButton.addEventListener("click", async () => {
+    const selectedId = editProfileSelect.value;
+    const profile = editableProfiles.find(item => item.id === selectedId);
+
+    if (!profile) {
+      showMessage(editProfileMessage, "Primero seleccioná un perfil publicado.");
+      return;
+    }
+
+    const confirmed = confirm(
+      "Antes de continuar, confirmá que recibiste de " + profile.full_name +
+      " una autorización expresa para publicar su fotografía. " +
+      "Esta autorización NO incluye su correo ni su teléfono. ¿Confirmás?"
+    );
+
+    if (!confirmed) return;
+
+    registerPhotoConsentButton.disabled = true;
+    registerPhotoConsentButton.textContent = "Registrando autorización...";
+
+    try {
+      const {data,error} = await db.from("public_profiles")
+        .update({photo_consent:true})
+        .eq("id", selectedId)
+        .select("id")
+        .single();
+
+      if (error || !data) {
+        throw error || new Error("No se confirmó el registro del consentimiento.");
+      }
+
+      await loadEditableProfiles(selectedId);
+
+      showMessage(
+        editProfileMessage,
+        "Autorización fotográfica registrada. Ahora podés cargar la foto que la persona adjuntó o te envió.",
+        "success"
+      );
+    } catch (error) {
+      showMessage(
+        editProfileMessage,
+        "No se pudo registrar la autorización: " + error.message
+      );
+    } finally {
+      registerPhotoConsentButton.disabled = false;
+      registerPhotoConsentButton.textContent = "Registrar autorización para publicar fotografía";
+    }
+  });
 
   newProfilePhoto.addEventListener("change", () => {
     selectedPhotoFile = newProfilePhoto.files?.[0] || null;
